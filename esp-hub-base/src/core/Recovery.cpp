@@ -8,6 +8,7 @@
 
 #include "Recovery.h"
 #include "DiagLog.h"
+#include "Lifecycle.h"
 #include "PanicTail.h"
 
 #include <esp_attr.h>
@@ -148,6 +149,7 @@ void Recovery::requestRestart(Reason reason, const char* detail) {
     const Level level = levelFor(reason);
     if (!begun) ensureStore();
 
+    Lifecycle::set(SystemState::Recovering);
     pushEvent(reason, level);
     DiagLog::printf("[RECOVERY] restart reason=%s level=%s hard_count=%u%s%s\n",
                     reasonName(reason), levelName(level), (unsigned)retained.hardCount,

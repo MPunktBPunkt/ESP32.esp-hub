@@ -270,6 +270,7 @@ void HardwareInfo::logToSerial() const {
 
 size_t HardwareInfo::freePsram() const { return ESP.getFreePsram(); }
 uint32_t HardwareInfo::freeHeap() const { return ESP.getFreeHeap(); }
+uint32_t HardwareInfo::minFreeHeap() const { return ESP.getMinFreeHeap(); }
 uint32_t HardwareInfo::maxAllocHeap() const { return ESP.getMaxAllocHeap(); }
 uint32_t HardwareInfo::freeSketchSpace() const { return ESP.getFreeSketchSpace(); }
 uint32_t HardwareInfo::sketchSize() const { return ESP.getSketchSize(); }
@@ -281,6 +282,7 @@ void HardwareInfo::appendStatusFields(String& json) const {
     json += ",\"flashKb\":" + String(flashSizeKb_);
     json += ",\"hasPsram\":";
     json += hasPsram() ? "true" : "false";
+    json += ",\"minHeap\":" + String(minFreeHeap());
     json += ",\"heapMax\":" + String(maxAllocHeap());
     json += ",\"sketchUsed\":" + String(sketchSize());
     // OTA free (baseline key `sketch`) is the other app slot — often same size on

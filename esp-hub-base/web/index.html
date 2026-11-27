@@ -62,7 +62,7 @@ input[type=file]{display:none}
       <tr><td>Hardware</td><td id="d-hw" style="font-size:12px;line-height:1.45;color:#c9d1d9">-</td></tr>
       <tr><td>MAC</td><td class="mono" id="d-mac">-</td></tr>
       <tr><td>IP-Adresse</td><td class="mono" id="d-ip">-</td></tr>
-      <tr><td>WLAN RSSI</td><td id="d-rssi">-</td></tr>
+      <tr><td>WLAN</td><td id="d-wifi">-</td></tr>
       <tr><td>Uptime</td><td id="d-uptime">-</td></tr>
       <tr><td>Firmware</td><td id="d-ver">-</td></tr>
     </table></div>
@@ -77,6 +77,7 @@ input[type=file]{display:none}
         <span id="d-heap">-</span>
         <div class="bar"><div class="bar-fill" id="b-heap"></div></div>
       </td></tr>
+      <tr><td>Min. Heap</td><td id="d-minheap">-</td></tr>
       <tr id="row-psram" style="display:none"><td>PSRAM frei</td><td>
         <span id="d-psram">-</span>
         <div class="bar"><div class="bar-fill" id="b-psram"></div></div>
@@ -90,6 +91,7 @@ input[type=file]{display:none}
     <div class="card"><h3>ESP-Hub</h3><table>
       <tr><td>Hub-Adresse</td><td class="mono" id="d-hub">-</td></tr>
       <tr><td>Heartbeat</td><td id="d-interval">-</td></tr>
+      <tr><td>Events</td><td id="d-events" style="font-size:12px;line-height:1.45">-</td></tr>
     </table></div>
   </div>
   <div class="panel" id="panel-ota">
@@ -137,11 +139,18 @@ input[type=file]{display:none}
     document.getElementById('d-hw').textContent=s.hwSummary||(s.chip||'-');
     document.getElementById('d-mac').textContent=s.mac||'';
     document.getElementById('d-ip').innerHTML='<a href="http://'+s.ip+'" style="color:#58a6ff">'+s.ip+'</a>';
-    document.getElementById('d-rssi').textContent=(s.rssi||0)+' dBm';
+    var wifiSt=s.wifiStatus||'?';
+    document.getElementById('d-wifi').textContent=wifiSt+' · '+(s.rssi||0)+' dBm';
     document.getElementById('d-uptime').textContent=s.uptime||'';
     document.getElementById('d-ver').textContent=ver;
     document.getElementById('d-hub').textContent=s.hub||'';
     document.getElementById('d-interval').textContent='alle '+(s.interval||30)+' Sekunden';
+    document.getElementById('d-events').textContent=
+      'HB '+((s.hbOk!=null)?s.hbOk:0)+'/'+((s.hbFail!=null)?s.hbFail:0)+
+      ' · WLAN lost '+((s.wifiLost!=null)?s.wifiLost:0)+
+      ' / re '+((s.wifiReconnect!=null)?s.wifiReconnect:0)+
+      ' · OTA '+((s.otaAttempts!=null)?s.otaAttempts:0)+
+      ' · WDT '+((s.wdtFire!=null)?s.wdtFire:0);
     var flashKb=s.flashKb||0, flashReal=s.flashRealMb||0;
     document.getElementById('d-flash').textContent=
       (flashReal?flashReal+' MiB':'?')+(flashKb?(' (Build '+Math.round(flashKb/1024)+' MiB)'):'');
@@ -154,6 +163,8 @@ input[type=file]{display:none}
     var hp=s.heap||0,hpct=Math.min(100,Math.round(hp/3276));
     document.getElementById('d-heap').textContent=fmtKB(hp);
     var bh=document.getElementById('b-heap');bh.style.width=hpct+'%';bh.className='bar-fill '+barColor(hpct);
+    document.getElementById('d-minheap').textContent=
+      (s.minHeap!=null)?fmtKB(s.minHeap):'-';
     var rowPs=document.getElementById('row-psram');
     var psz=s.psramSize||0,psf=s.psram||0;
     if(psz>0){

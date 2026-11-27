@@ -8,6 +8,8 @@
 
 #include "OtaService.h"
 #include "DiagLog.h"
+#include "EventCounters.h"
+#include "Lifecycle.h"
 #include "PanicTail.h"
 #include "ProgressWatch.h"
 #include "Recovery.h"
@@ -38,6 +40,9 @@ void OtaService::setError(const char* err) {
     strncpy(lastError_, err ? err : "error", sizeof(lastError_) - 1);
     lastError_[sizeof(lastError_) - 1] = 0;
     setState(Failed);
+    if (Lifecycle::state() == SystemState::Ota) {
+        Lifecycle::set(SystemState::Ready);
+    }
 }
 
 bool OtaService::active() const {
@@ -50,6 +55,7 @@ void OtaService::scheduleUrl(const String& url) {
     bytesDone_ = 0;
     bytesTotal_ = 0;
     lastError_[0] = 0;
+    EventCounters::noteOtaAttempt();
     setState(Scheduled);
 }
 
@@ -140,6 +146,8 @@ void OtaService::webBegin(const char* filename) {
     bytesDone_ = 0;
     bytesTotal_ = 0;
     lastError_[0] = 0;
+    EventCounters::noteOtaAttempt();
+    Lifecycle::set(SystemState::Ota);
     PanicTail::breadcrumb(PanicTail::OtaStart);
     ProgressWatch::note(ProgressWatch::Ota);
     DiagLog::printf("[OTA] web begin %s\n", filename ? filename : "?");

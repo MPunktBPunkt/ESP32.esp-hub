@@ -46,6 +46,8 @@ public:
     // Live runtime counters — always read from ESP APIs.
     size_t freePsram() const;
     uint32_t freeHeap() const;
+    /** @brief Lowest free internal heap since boot (ESP.getMinFreeHeap). */
+    uint32_t minFreeHeap() const;
     uint32_t maxAllocHeap() const;
     uint32_t freeSketchSpace() const;
     /** @brief Bytes occupied by the running firmware image. */

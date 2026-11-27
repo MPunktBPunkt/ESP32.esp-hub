@@ -16,6 +16,7 @@ M8  Recovery                              ✓ (1.9.7)
 M9  OTA Lifecycle                         ✓ (1.10.0)
 M10 BaseModule / Application Contract     ✓ (1.10.0)
 M11 Cleanup / Legacy-Removal              ✓ (1.10.0; Legacy-WDT bleibt per D-010)
+M12 System Lifecycle + Fsm<>              ✓ (1.11.0; D-021)
 ```
 
 ---
@@ -160,6 +161,16 @@ M11 Cleanup / Legacy-Removal              ✓ (1.10.0; Legacy-WDT bleibt per D-0
 **Ist:** siehe [M11_CLEANUP.md](M11_CLEANUP.md) — Legacy-WDT bewusst behalten (D-010 deferred).
 
 **Acceptance:** Keine toten Globals; D-010 erfüllt oder bewusst als ADR-Update verschoben; Verification + manuelle Hub-Regression grün.
+
+---
+
+## M12 — System Lifecycle + Fsm<>
+
+**Ziel:** Application Lifecycle State (D-004) als `Lifecycle`/`SystemState` im Core; Domain-FSMs über `Fsm<>`.
+
+**Ist:** siehe [M12_SYSTEM_LIFECYCLE.md](M12_SYSTEM_LIFECYCLE.md) — FW **1.11.0**, ADR **D-021**.
+
+**Acceptance:** Statusfelder `sysState`/`sysStateAgeMs`; OTA-Deferral-Hook; Example-Modul zeigt `Fsm<>`; Domain-Enums bleiben außerhalb von `SystemState`.
 
 ---
 

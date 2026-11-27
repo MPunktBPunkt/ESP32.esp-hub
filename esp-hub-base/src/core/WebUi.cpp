@@ -12,6 +12,8 @@
 #include "CpuLoad.h"
 #include "DiagLog.h"
 #include "DiagSaved.h"
+#include "EventCounters.h"
+#include "Lifecycle.h"
 #include "ModuleManager.h"
 #include "OtaService.h"
 #include "PanicTail.h"
@@ -126,6 +128,8 @@ String WebUi::buildStatusJson() const {
     j += ",\"hub\":\"" + hubHost_ + ":" + String(hubPort_) + "\"";
     j += ",\"interval\":" + String(heartbeatIntervalMs_ / 1000);
     if (hw_) hw_->appendStatusFields(j);
+    Lifecycle::appendStatusFields(j);
+    EventCounters::appendStatusFields(j);
     PanicTail::appendStatusFields(j);
     Checkpoint::appendStatusFields(j);
     DiagLog::appendStatusFields(j);

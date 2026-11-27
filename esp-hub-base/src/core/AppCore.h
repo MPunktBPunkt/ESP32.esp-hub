@@ -17,7 +17,7 @@
 #include "ModuleManager.h"
 
 /**
- * @brief Central lifecycle (D-005); begin()/loop() replace monolithic setup/loop bodies.
+ * @brief Central lifecycle (D-005 / D-021); begin()/loop() drive SystemState + services.
  */
 class AppCore {
 public:

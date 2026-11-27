@@ -77,6 +77,15 @@ Bezug: [M0_BASELINE_FREEZE.md](M0_BASELINE_FREEZE.md).
 - [x] Keine neuen langen Flash-Writes im Idle-Loop (beobachtet)
 - [x] Diagnostics erhöhen Boot-/Loop-Latenz nicht spürbar
 
+## K. System Lifecycle (M12 / 1.11.0)
+
+- [ ] `/api/status` enthält `sysState` und `sysStateAgeMs` (nach Boot typisch `ready`)
+- [ ] Serial `[SYS] state=…` beim Boot (wifi_connecting → … → ready)
+- [ ] Portal: kurz `wifi_portal` sichtbar (Serial oder Status während Portal)
+- [ ] WiFi-Verlust im Betrieb → `degraded`, Reconnect → `ready`
+- [ ] `Lifecycle::setAllowOta` false → Hub-`otaUrl` deferred (`[OTA] deferred`), kein Flash
+- [ ] Example-Modul (Flag): `examplePhase` / `examplePhaseAgeMs` in Status
+
 ---
 
 ## Ergebnisprotokoll

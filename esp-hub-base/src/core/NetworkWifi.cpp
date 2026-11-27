@@ -7,6 +7,8 @@
  */
 
 #include "NetworkWifi.h"
+#include "EventCounters.h"
+#include "Lifecycle.h"
 #include "PanicTail.h"
 #include "Recovery.h"
 
@@ -48,6 +50,7 @@ void NetworkWifi::begin(String& deviceName, String& hubHost, int& hubPort) {
     wifiManager_.setConfigPortalTimeout(WIFI_PORTAL_TIMEOUT_S);
     wifiManager_.setAPCallback([](WiFiManager*) {
         Serial.println("[WiFi] Portal: " WIFI_AP_NAME);
+        Lifecycle::set(SystemState::WifiPortal);
     });
     if (!wifiManager_.autoConnect(WIFI_AP_NAME)) {
         Recovery::requestRestart(Recovery::WifiPortalTimeout, "autoConnect_fail");
@@ -66,9 +69,15 @@ void NetworkWifi::begin(String& deviceName, String& hubHost, int& hubPort) {
 }
 
 void NetworkWifi::maintain() {
-    if (WiFi.status() != WL_CONNECTED) {
+    if (EventCounters::pollWifi() == EventCounters::WifiEdge::Lost) {
         PanicTail::breadcrumb(PanicTail::WifiLost);
+    }
+    if (WiFi.status() != WL_CONNECTED) {
+        if (Lifecycle::state() == SystemState::Ready) {
+            Lifecycle::set(SystemState::Degraded);
+        }
         delay(5000);
         if (WiFi.status() != WL_CONNECTED) WiFi.reconnect();
+        EventCounters::pollWifi();
     }
 }

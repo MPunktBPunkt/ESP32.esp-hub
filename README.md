@@ -1,6 +1,6 @@
 # ESP32.esp-hub — Basis-Firmware & Projektübersicht
 
-![Version](https://img.shields.io/badge/version-1.10.5-blue)
+![Version](https://img.shields.io/badge/version-1.11.1-blue)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Donate](https://img.shields.io/badge/Donate-PayPal-00457C.svg?logo=paypal)](https://www.paypal.com/donate/?business=martin%40bchmnn.de&currency_code=EUR)
 
@@ -10,7 +10,7 @@
 
 ## Überblick
 
-`esp-hub-base` **v1.10.5** ist die gemeinsame Grundlage aller Firmwares in dieser Familie. Sie übernimmt:
+`esp-hub-base` **v1.11.1** ist die gemeinsame Grundlage aller Firmwares in dieser Familie. Sie übernimmt:
 
 - WLAN über **WiFiManager** (Captive Portal, keine Zugangsdaten im Quellcode)
 - periodischen **Heartbeat** an den ioBroker-ESP-Hub
@@ -63,7 +63,7 @@ Portal-Namen der Familie (Beispiele):
 
 | Projekt | Version | Kurzbeschreibung | Repo |
 |---------|---------|------------------|------|
-| **ESP32.esp-hub** (diese Basis) | 1.10.5 | Heartbeat, OTA-Lifecycle, BaseModule, gzip Web-UI, DiagLog, Recovery | [ESP32.esp-hub](https://github.com/MPunktBPunkt/ESP32.esp-hub) |
+| **ESP32.esp-hub** (diese Basis) | 1.11.1 | Heartbeat, System-/OTA-Lifecycle, BaseModule, gzip Web-UI, DiagLog, Recovery | [ESP32.esp-hub](https://github.com/MPunktBPunkt/ESP32.esp-hub) |
 | **iobroker.esp-hub** | 0.5.8 | ioBroker-Adapter: Geräte, OTA, USB-Flash, Compiler, Monitor | [iobroker.esp-hub](https://github.com/MPunktBPunkt/iobroker.esp-hub) |
 | **esp32.network** | 1.6.6 | LAN-Scanner, Inventar, optional FritzBox TR-064 | [esp32.network](https://github.com/MPunktBPunkt/esp32.network) |
 | **esp32.webradio** | 2.4.0 | Internet-Radio/Podcasts im Browser, radio-browser, Favoriten | [esp32.webradio](https://github.com/MPunktBPunkt/esp32.webradio) |
@@ -165,9 +165,10 @@ Schema: `{name}.{version}.{family}.bin`
 
 | Datei | Board |
 |-------|-------|
-| `esp-hub-base.1.10.5.esp32.bin` | ESP32 / D1 Mini (aktuell) |
-| `esp-hub-base.1.10.5.esp32s3.bin` | ESP32-S3 N8R2 (aktuell) |
-| `esp-hub-base.1.10.3.*.bin` | vorherige Tagesversion |
+| `esp-hub-base.1.11.1.esp32.bin` | ESP32 / D1 Mini (aktuell) |
+| `esp-hub-base.1.11.1.esp32s3.bin` | ESP32-S3 N8R2 (aktuell) |
+| `esp-hub-base.1.11.0.*.bin` | vorherige Minor |
+| `esp-hub-base.1.10.5.*.bin` | vorherige Tagesversion |
 | `esp-hub-base.1.8.0.*.bin` | Baseline-Freeze |
 
 Gleiche Namenskonvention gilt für die abgeleiteten Repos und die Ablage unter `iobroker.esp-hub/firmware/`.
@@ -184,7 +185,7 @@ Ab v1.9.0 liegt die Firmware unter `esp-hub-base/` mit Core in `src/core/` (`App
 | **EIGENE HARDWARE** (`.ino`) | Pin-Definitionen | ✅ |
 | **IO-TABELLE** (`.ino`) | Messwerte fürs Dashboard | ✅ |
 | **MESSWERTE EINLESEN** | `updateIoValues()` | ✅ |
-| **`src/core/`** | WiFi, Web-UI, Heartbeat, OTA, Lifecycle | ❌ (Plattform) |
+| **`src/core/`** | WiFi, Web-UI, Heartbeat, OTA, `Lifecycle`/`Fsm<>`, Diag | ❌ (Plattform) |
 
 Build: gesamten Ordner `esp-hub-base/` mit Arduino IDE / `arduino-cli compile … esp-hub-base` (nicht nur die `.ino` allein). Web-UI: `web/index.html` → `python3 tools/pack_ui.py` → `UiPagesGz.h` committen ([WEBUI_GZ.md](docs/update/WEBUI_GZ.md)).
 
