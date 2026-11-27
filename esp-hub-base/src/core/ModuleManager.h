@@ -36,6 +36,12 @@ public:
     /** @brief Append each module's status fields. */
     void appendStatusJson(String& json) const;
 
+    /**
+     * @brief JSON array of UiTab entries sorted by order (for GET /api/ui/tabs).
+     * @return e.g. [{"id":"wg","title":"WireGuard","order":50,"panel":"/ui/tab/wg","script":"/ui/tab/wg.js"}]
+     */
+    String buildUiTabsJson() const;
+
     /** @brief Number of registered modules. */
     uint8_t count() const { return count_; }
 

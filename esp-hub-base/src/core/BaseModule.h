@@ -10,11 +10,13 @@
 
 #include <Arduino.h>
 #include <WebServer.h>
+#include "UiTab.h"
 
 /**
  * @brief Interface for optional application modules hosted by AppCore.
  *
  * Core firmware without registered modules behaves like the baseline.
+ * UI tabs are opt-in via uiTab(); panel assets stay in the module (not Base shell).
  */
 class BaseModule {
 public:
@@ -30,8 +32,19 @@ public:
     virtual void loop() {}
 
     /**
+     * @brief Optional SPA tab (V1: at most one per module).
+     * @param[out] out Tab descriptor with static string pointers.
+     * @return true if this module contributes a tab.
+     */
+    virtual bool uiTab(UiTab& out) const {
+        (void)out;
+        return false;
+    }
+
+    /**
      * @brief Append additive JSON fields into the status object (leading commas OK).
      * @param[in,out] json Status JSON buffer before the closing brace / ios field.
+     * @note Never emit secrets (e.g. WireGuard keys) here.
      */
     virtual void appendStatusJson(String& json) { (void)json; }
 

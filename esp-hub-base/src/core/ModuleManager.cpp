@@ -44,3 +44,52 @@ void ModuleManager::appendStatusJson(String& json) const {
     json += "]";
     for (uint8_t i = 0; i < count_; i++) modules_[i]->appendStatusJson(json);
 }
+
+String ModuleManager::buildUiTabsJson() const {
+    UiTab tabs[kMaxModules];
+    uint8_t n = 0;
+    for (uint8_t i = 0; i < count_ && n < kMaxModules; i++) {
+        UiTab t;
+        if (!modules_[i]->uiTab(t) || !t.id || !t.title) continue;
+        tabs[n++] = t;
+    }
+    // Insertion sort by order (tiny n).
+    for (uint8_t i = 1; i < n; i++) {
+        UiTab key = tabs[i];
+        int j = (int)i - 1;
+        while (j >= 0 && tabs[j].order > key.order) {
+            tabs[j + 1] = tabs[j];
+            j--;
+        }
+        tabs[j + 1] = key;
+    }
+
+    String j = "[";
+    for (uint8_t i = 0; i < n; i++) {
+        if (i) j += ",";
+        j += "{\"id\":\"";
+        j += tabs[i].id;
+        j += "\",\"title\":\"";
+        j += tabs[i].title;
+        j += "\",\"order\":";
+        j += String(tabs[i].order);
+        j += ",\"panel\":\"";
+        if (tabs[i].panelPath) {
+            j += tabs[i].panelPath;
+        } else {
+            j += "/ui/tab/";
+            j += tabs[i].id;
+        }
+        j += "\",\"script\":\"";
+        if (tabs[i].scriptPath) {
+            j += tabs[i].scriptPath;
+        } else {
+            j += "/ui/tab/";
+            j += tabs[i].id;
+            j += ".js";
+        }
+        j += "\"}";
+    }
+    j += "]";
+    return j;
+}

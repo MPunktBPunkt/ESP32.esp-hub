@@ -24,8 +24,7 @@
 // ║    4. Geraet erscheint im ESP-Hub Dashboard                 ║
 // ║    5. Web-UI: http://<ESP-IP>/                              ║
 // ╠══════════════════════════════════════════════════════════════╣
-// ║  Optional: #define ESPHUB_ENABLE_EXAMPLE_MODULE 1           ║
-// ║            vor dem AppCore-Include → Demo-BaseModule        ║
+// ║  Optional: ESPHUB_ENABLE_EXAMPLE_MODULE / TEST_MODULE       ║
 // ╚══════════════════════════════════════════════════════════════╝
 
 #include "ProjectConfig.h"
@@ -45,6 +44,10 @@
 #if ESPHUB_ENABLE_EXAMPLE_MODULE
 #include "src/modules/ExampleUptimeModule.h"
 static ExampleUptimeModule gExampleModule;
+#endif
+#if ESPHUB_ENABLE_TEST_MODULE
+#include "src/modules/TestUiModule.h"
+static TestUiModule gTestUiModule;
 #endif
 
 
@@ -77,6 +80,9 @@ static AppCore app;
 void setup() {
 #if ESPHUB_ENABLE_EXAMPLE_MODULE
     app.modules().add(&gExampleModule);
+#endif
+#if ESPHUB_ENABLE_TEST_MODULE
+    app.modules().add(&gTestUiModule);
 #endif
     app.begin();
 }

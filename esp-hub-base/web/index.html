@@ -35,6 +35,11 @@ td:first-child{color:#8b949e;width:40%}
 input[type=file]{display:none}
 .btn{background:#238636;color:#fff;border:none;padding:10px 24px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:600;margin-top:14px;width:100%}
 .btn:hover{background:#2ea043}
+.btn.secondary{background:#21262d;border:1px solid #30363d}
+.btn.secondary:hover{background:#30363d}
+.btn.row{width:auto;margin:0;padding:8px 14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+textarea.cfg{width:100%;min-height:180px;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:10px;font-family:monospace;font-size:12px;resize:vertical}
 .prog{display:none;margin-top:14px}
 .prog .bar{height:8px;border-radius:4px}
 .prog .bar-fill{background:#58a6ff;transition:width .3s}
@@ -51,11 +56,11 @@ input[type=file]{display:none}
     <span id="sse-lbl">Verbinde...</span>
   </span>
 </header>
-<div class="tabs">
+<div class="tabs" id="tabs-bar">
   <button type="button" class="tab active" data-tab="status">&#128200; Status</button>
-  <button type="button" class="tab" data-tab="ota">&#128640; OTA Update</button>
+  <button type="button" class="tab" data-tab="ota" id="tab-ota">&#128640; OTA Update</button>
 </div>
-<div class="content">
+<div class="content" id="panels-host">
   <div class="panel active" id="panel-status">
     <div class="card"><h3>Geraet</h3><table>
       <tr><td>Name</td><td id="d-name">-</td></tr>
@@ -113,6 +118,7 @@ input[type=file]{display:none}
 </div>
 <script>
 (function(){
+  window.__esphubTabHooks = window.__esphubTabHooks || {};
   function showTab(id){
     document.querySelectorAll('.tab').forEach(function(t){
       t.classList.toggle('active', t.getAttribute('data-tab')===id);
@@ -120,14 +126,61 @@ input[type=file]{display:none}
     document.querySelectorAll('.panel').forEach(function(p){
       p.classList.toggle('active', p.id==='panel-'+id);
     });
-    var path = id==='ota' ? '/ota' : '/';
-    if(location.pathname!==path) history.replaceState(null,'',path);
+    if(id==='ota'){ if(location.pathname!=='/ota') history.replaceState(null,'','/ota'); }
+    else if(id==='status'){ if(location.pathname!=='/'||location.hash) history.replaceState(null,'','/'); }
+    else { if(location.hash!=='#'+id) history.replaceState(null,'','/#'+id); }
   }
-  document.querySelectorAll('.tab').forEach(function(t){
-    t.addEventListener('click',function(){ showTab(t.getAttribute('data-tab')); });
+  function bindTabClicks(){
+    document.querySelectorAll('.tab').forEach(function(t){
+      t.onclick=function(){ showTab(t.getAttribute('data-tab')); };
+    });
+  }
+  bindTabClicks();
+
+  function loadModuleTabs(){
+    return fetch('/api/ui/tabs').then(function(r){return r.json();}).then(function(tabs){
+      if(!Array.isArray(tabs)||!tabs.length) return;
+      var bar=document.getElementById('tabs-bar');
+      var host=document.getElementById('panels-host');
+      var otaBtn=document.getElementById('tab-ota');
+      var otaPanel=document.getElementById('panel-ota');
+      var chain=Promise.resolve();
+      tabs.forEach(function(t){
+        if(!t||!t.id) return;
+        var btn=document.createElement('button');
+        btn.type='button'; btn.className='tab'; btn.setAttribute('data-tab',t.id);
+        btn.textContent=t.title||t.id;
+        bar.insertBefore(btn, otaBtn);
+        var panel=document.createElement('div');
+        panel.className='panel'; panel.id='panel-'+t.id;
+        host.insertBefore(panel, otaPanel);
+        chain=chain.then(function(){
+          return fetch(t.panel||('/ui/tab/'+t.id)).then(function(r){return r.text();}).then(function(html){
+            panel.innerHTML=html;
+            return new Promise(function(resolve){
+              var s=document.createElement('script');
+              s.src=t.script||('/ui/tab/'+t.id+'.js');
+              s.onload=function(){ resolve(); };
+              s.onerror=function(){ resolve(); };
+              document.body.appendChild(s);
+            });
+          }).catch(function(){});
+        });
+      });
+      return chain.then(function(){
+        bindTabClicks();
+        var h=(location.hash||'').replace('#','');
+        if(location.pathname.indexOf('ota')>=0 || h==='ota') showTab('ota');
+        else if(h) showTab(h);
+        else showTab('status');
+      });
+    }).catch(function(){});
+  }
+  loadModuleTabs().then(function(){
+    if(location.pathname.indexOf('ota')>=0 || location.hash==='#ota') showTab('ota');
+    else if(location.hash && location.hash.length>1) showTab(location.hash.slice(1));
+    else showTab('status');
   });
-  if(location.pathname.indexOf('ota')>=0 || location.hash==='#ota') showTab('ota');
-  else showTab('status');
 
   function fmtKB(b){return Math.round(b/1024)+' KB';}
   function barColor(p){return p>40?'green':p>20?'yellow':'red';}
@@ -191,6 +244,10 @@ input[type=file]{display:none}
                '</div><div class="io-key">'+k+'</div></div>';
       }).join('');
     }
+    var hooks=window.__esphubTabHooks||{};
+    Object.keys(hooks).forEach(function(id){
+      try{ if(hooks[id]&&typeof hooks[id].onStatus==='function') hooks[id].onStatus(s); }catch(ex){}
+    });
   }
   var es=new EventSource('/events');
   var dot=document.getElementById('sse-dot'),lbl=document.getElementById('sse-lbl');

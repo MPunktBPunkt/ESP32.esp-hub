@@ -67,6 +67,12 @@ void WebUi::registerRoutes() {
     webServer_.on("/", HTTP_GET, [this]() { handleRoot(); });
     webServer_.on("/events", HTTP_GET, [this]() { handleEvents(); });
     webServer_.on("/api/status", HTTP_GET, [this]() { handleStatus(); });
+    webServer_.on("/api/ui/tabs", HTTP_GET, [this]() {
+        webServer_.sendHeader(F("Access-Control-Allow-Origin"), F("*"));
+        webServer_.sendHeader(F("Cache-Control"), F("no-store"));
+        const String body = modules_ ? modules_->buildUiTabsJson() : String("[]");
+        webServer_.send(200, F("application/json"), body);
+    });
     webServer_.on("/api/diag/boot", HTTP_GET, [this]() {
         webServer_.sendHeader(F("Access-Control-Allow-Origin"), F("*"));
         webServer_.send(200, F("application/json"), PanicTail::buildDiagJson());
