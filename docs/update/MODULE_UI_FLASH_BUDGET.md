@@ -16,6 +16,10 @@ OTA-App-Slot ≈ **1966080 B** (1920 KiB).
 | C | A + `ESPHUB_ENABLE_TEST_MODULE=1` | esp32 | 1230064 | 54248 | 1230208 |
 | D | esp32.wireguard **0.2.0** (WG-Modul + Tab assets) | esp32 | 1245008 | 54560 | ~1245168 |
 | D | esp32.wireguard **0.2.0** | esp32s3 | 1227319 | 52444 | *(out)* |
+| E | esp32.wireguard **0.3.0** (blob NVS + obfuscation) | esp32 | 1248024 | 54560 | 1248176 |
+| E | esp32.wireguard **0.3.0** | esp32s3 | 1230259 | 52444 | 1230400 |
+| F | esp32.wireguard **0.4.0** (+ trombik/esp_wireguard v0.9.0) | esp32 | 1270552 | 56136 | 1270704 |
+| F | esp32.wireguard **0.4.0** | esp32s3 | 1251891 | 54020 | 1252032 |
 
 ## Deltas (esp32)
 
@@ -24,6 +28,9 @@ OTA-App-Slot ≈ **1966080 B** (1920 KiB).
 | **ΔB** = A − A₀ | Infrastruktur (Shell-Loader, `/api/ui/tabs`, UiTab) | **+2064 B (~2.0 KiB)** | **0** |
 | **ΔC** = C − A | Testmodul | **+3340 B (~3.3 KiB)** | **0** |
 | **ΔD** = D − A | WireGuard-Modul (vs Base ohne Module) | **+18284 B (~17.9 KiB)** | **+312 B** |
+| **ΔE** = E − D | Storage-Blob + Obfuscation | **+3016 B (~2.9 KiB)** | **0** |
+| **ΔF** = F − E | Δ real WireGuard stack (trombik v0.9.0) | **+22528 B (~22.0 KiB)** | **+1576 B** |
+| **ΔF_total** = F − A | Modul+Storage+Stack vs Base 1.12 | **+43828 B (~42.8 KiB)** | **+1888 B** |
 
 ## Bewertung
 
