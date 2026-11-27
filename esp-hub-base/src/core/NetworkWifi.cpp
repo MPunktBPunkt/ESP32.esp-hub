@@ -1,6 +1,6 @@
 /**
  * @file NetworkWifi.cpp
- * @brief WiFi setup, reconnect maintain, and portal reset.
+ * @brief WiFi setup, reconnect maintain, portal reset, optional extra STA.
  *
  * Base repository (keep when forking/copying):
  * https://github.com/MPunktBPunkt/ESP32.esp-hub
@@ -29,6 +29,50 @@ void NetworkWifi::checkResetButton() {
         }
         delay(100);
     }
+}
+
+void NetworkWifi::loadExtraNetwork() {
+    prefs_.begin("esphub", true);
+    extraSsid_ = prefs_.getString("wifi2_ssid", "");
+    extraPass_ = prefs_.getString("wifi2_pass", "");
+    prefs_.end();
+}
+
+void NetworkWifi::rebuildMulti() {
+    wifiMulti_ = WiFiMulti();
+    multiReady_ = false;
+    const String ssid = wifiManager_.getWiFiSSID(true);
+    const String pass = wifiManager_.getWiFiPass(true);
+    if (ssid.length()) {
+        wifiMulti_.addAP(ssid.c_str(), pass.c_str());
+        multiReady_ = true;
+    }
+    if (extraSsid_.length()) {
+        wifiMulti_.addAP(extraSsid_.c_str(), extraPass_.c_str());
+        multiReady_ = true;
+        Serial.println("[WiFi] extra STA: " + extraSsid_);
+    }
+}
+
+bool NetworkWifi::setExtraNetwork(const String& ssid, const String& password) {
+    String s = ssid;
+    s.trim();
+    if (s.length() > 32) return false;
+    prefs_.begin("esphub", false);
+    if (s.length() == 0) {
+        prefs_.remove("wifi2_ssid");
+        prefs_.remove("wifi2_pass");
+        extraSsid_ = "";
+        extraPass_ = "";
+    } else {
+        prefs_.putString("wifi2_ssid", s);
+        prefs_.putString("wifi2_pass", password);
+        extraSsid_ = s;
+        extraPass_ = password;
+    }
+    prefs_.end();
+    rebuildMulti();
+    return true;
 }
 
 void NetworkWifi::begin(String& deviceName, String& hubHost, int& hubPort) {
@@ -64,6 +108,10 @@ void NetworkWifi::begin(String& deviceName, String& hubHost, int& hubPort) {
     deviceName = String(pName.getValue());
     hubHost = String(pHost.getValue());
     hubPort = String(pPort.getValue()).toInt();
+
+    loadExtraNetwork();
+    rebuildMulti();
+
     Serial.println("[WiFi] IP: " + WiFi.localIP().toString() +
                    " Name: " + deviceName + " Hub: " + hubHost + ":" + String(hubPort));
 }
@@ -72,12 +120,21 @@ void NetworkWifi::maintain() {
     if (EventCounters::pollWifi() == EventCounters::WifiEdge::Lost) {
         PanicTail::breadcrumb(PanicTail::WifiLost);
     }
-    if (WiFi.status() != WL_CONNECTED) {
-        if (Lifecycle::state() == SystemState::Ready) {
-            Lifecycle::set(SystemState::Degraded);
-        }
-        delay(5000);
-        if (WiFi.status() != WL_CONNECTED) WiFi.reconnect();
-        EventCounters::pollWifi();
+    if (WiFi.status() == WL_CONNECTED) return;
+
+    if (Lifecycle::state() == SystemState::Ready) {
+        Lifecycle::set(SystemState::Degraded);
     }
+
+    const uint32_t now = millis();
+    if (now - lastMultiAttemptMs_ < 5000UL) return;
+    lastMultiAttemptMs_ = now;
+
+    if (multiReady_) {
+        // Bounded attempt — do not block the AppCore loop for tens of seconds.
+        wifiMulti_.run(3000);
+    } else {
+        WiFi.reconnect();
+    }
+    EventCounters::pollWifi();
 }

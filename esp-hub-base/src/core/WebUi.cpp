@@ -15,6 +15,7 @@
 #include "EventCounters.h"
 #include "Lifecycle.h"
 #include "ModuleManager.h"
+#include "NetworkWifi.h"
 #include "OtaService.h"
 #include "PanicTail.h"
 #include "ProgressWatch.h"
@@ -89,6 +90,9 @@ void WebUi::registerRoutes() {
         webServer_.sendHeader(F("Access-Control-Allow-Origin"), F("*"));
         webServer_.send(200, F("application/json"), Recovery::buildDiagJson());
     });
+    webServer_.on("/api/wifi/extra", HTTP_GET, [this]() { handleWifiExtraGet(); });
+    webServer_.on("/api/wifi/extra", HTTP_POST, [this]() { handleWifiExtraPut(); });
+    webServer_.on("/api/wifi/extra", HTTP_PUT, [this]() { handleWifiExtraPut(); });
     webServer_.on("/ota", HTTP_GET, [this]() { handleOtaPage(); });
     webServer_.on("/ota-upload", HTTP_POST,
                   [this]() { handleOtaUploadFinish(); },
@@ -179,6 +183,69 @@ void WebUi::handleEvents() {
     sseClient_.flush();
     sseSend(buildStatusJson());
     Serial.println("[SSE] Client: " + sseClient_.remoteIP().toString());
+}
+
+void WebUi::handleWifiExtraGet() {
+    webServer_.sendHeader(F("Access-Control-Allow-Origin"), F("*"));
+    String j = "{";
+    j += "\"configured\":";
+    j += (net_ && net_->hasExtraNetwork()) ? "true" : "false";
+    j += ",\"ssid\":";
+    if (net_ && net_->hasExtraNetwork()) {
+        j += "\"";
+        j += net_->extraSsid();
+        j += "\"";
+    } else {
+        j += "null";
+    }
+    j += ",\"password\":null";
+    j += ",\"note\":\"password_never_exported\"";
+    j += "}";
+    webServer_.send(200, F("application/json"), j);
+}
+
+void WebUi::handleWifiExtraPut() {
+    webServer_.sendHeader(F("Access-Control-Allow-Origin"), F("*"));
+    if (!net_) {
+        webServer_.send(500, F("application/json"), F("{\"ok\":false,\"error\":\"no_net\"}"));
+        return;
+    }
+    String ssid = webServer_.arg("ssid");
+    String pass = webServer_.arg("password");
+    if (ssid.length() == 0) {
+        // JSON body: {"ssid":"...","password":"..."}
+        String body = webServer_.arg("plain");
+        auto extract = [&](const char* key) -> String {
+            String k = String("\"") + key + "\"";
+            int i = body.indexOf(k);
+            if (i < 0) return String();
+            i = body.indexOf(':', i);
+            if (i < 0) return String();
+            int q1 = body.indexOf('"', i + 1);
+            if (q1 < 0) return String();
+            int q2 = body.indexOf('"', q1 + 1);
+            if (q2 < 0) return String();
+            return body.substring(q1 + 1, q2);
+        };
+        if (ssid.length() == 0) ssid = extract("ssid");
+        if (pass.length() == 0) pass = extract("password");
+    }
+    if (!net_->setExtraNetwork(ssid, pass)) {
+        webServer_.send(400, F("application/json"), F("{\"ok\":false,\"error\":\"bad_ssid\"}"));
+        return;
+    }
+    String j = "{\"ok\":true,\"configured\":";
+    j += net_->hasExtraNetwork() ? "true" : "false";
+    j += ",\"ssid\":";
+    if (net_->hasExtraNetwork()) {
+        j += "\"";
+        j += net_->extraSsid();
+        j += "\"";
+    } else {
+        j += "null";
+    }
+    j += "}";
+    webServer_.send(200, F("application/json"), j);
 }
 
 void WebUi::handleOtaPage() {

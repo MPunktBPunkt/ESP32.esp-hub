@@ -39,6 +39,7 @@ void AppCore::begin() {
     web_.setHardware(&hw_);
     web_.setOta(&ota_);
     web_.setModules(&modules_);
+    web_.setNetworkWifi(&net_);
 
     net_.checkResetButton();
 

@@ -17,6 +17,7 @@
 
 class OtaService;
 class ModuleManager;
+class NetworkWifi;
 
 /**
  * @brief Status/OTA SPA (gzip PROGMEM from web/index.html), SSE, APIs.
@@ -26,6 +27,7 @@ public:
     void setHardware(const HardwareInfo* hw) { hw_ = hw; }
     void setOta(OtaService* ota) { ota_ = ota; }
     void setModules(ModuleManager* modules) { modules_ = modules; }
+    void setNetworkWifi(NetworkWifi* net) { net_ = net; }
 
     void begin(const String& deviceName, const String& hubHost, int hubPort,
                unsigned long heartbeatIntervalMs);
@@ -49,6 +51,8 @@ private:
     void handleOtaPage();
     void handleOtaUpload();
     void handleOtaUploadFinish();
+    void handleWifiExtraGet();
+    void handleWifiExtraPut();
     void handleNotFound();
     void sseSend(const String& data);
 
@@ -57,6 +61,7 @@ private:
     const HardwareInfo* hw_ = nullptr;
     OtaService* ota_ = nullptr;
     ModuleManager* modules_ = nullptr;
+    NetworkWifi* net_ = nullptr;
 
     String deviceName_ = DEVICE_NAME;
     String hubHost_ = HUB_HOST;
