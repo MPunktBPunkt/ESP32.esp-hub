@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T12:14:09Z",
+  "generated_at": "2026-11-28T13:19:54Z",
   "design_doc": "README-DESIGN.md",
   "family_donate_url": "https://www.paypal.com/donate/?business=martin%40bchmnn.de&currency_code=EUR",
   "workspace": {
@@ -92,9 +92,39 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=1.12.0 code=1.12.0 (esp-hub-base/ProjectConfig.h)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=1.12.0 ref=1.12.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=1.12.0 ref=1.12.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "N/A",
+          "message": "NOT_APPLICABLE: no git tag or no ref",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['1.12.0']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=1.12.0 matches code SoT (esp-hub-base/ProjectConfig.h)",
           "evidence": ""
         },
         {
@@ -106,7 +136,7 @@
         {
           "check": "assets",
           "status": "PASS",
-          "message": "Local README targets OK (13 checked)",
+          "message": "Local README targets OK (14 checked)",
           "evidence": ""
         },
         {
@@ -220,9 +250,39 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=0.5.15 code=0.5.15 (package.json)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=0.5.15 ref=0.5.15",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=0.5.15 ref=0.5.15",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "PASS",
+          "message": "EXPECTED_DIFFERENCE: tag=0.5.10 vs ref=0.5.15 — tags are not version SoT (often lag releases)",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['0.5.15']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=0.5.15 matches code SoT (package.json)",
           "evidence": ""
         },
         {
@@ -349,9 +409,39 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=0.4.9 code=0.4.9 (esp32.wireguard/ProjectConfig.h)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=0.4.9 ref=0.4.9",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=0.4.9 ref=0.4.9",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: tag=0.4.9",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
-          "message": "Badge aligns with code version(s) ['0.3.0', '0.4.9']",
+          "message": "Badge aligns with code version(s) ['0.4.9']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=0.4.9 matches code SoT (esp32.wireguard/ProjectConfig.h)",
           "evidence": ""
         },
         {
@@ -477,9 +567,39 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=1.7.0 code=1.7.0 (esp32.network.ino)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=1.7.0 ref=1.7.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=1.7.0 ref=1.7.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "N/A",
+          "message": "NOT_APPLICABLE: no git tag or no ref",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['1.7.0']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=1.7.0 matches code SoT (esp32.network.ino)",
           "evidence": ""
         },
         {
@@ -603,9 +723,39 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=1.7.0 code=1.7.0 (esp32.io-control.ino)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=1.7.0 ref=1.7.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=1.7.0 ref=1.7.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "PASS",
+          "message": "EXPECTED_DIFFERENCE: tag=1.3.3 vs ref=1.7.0 — tags are not version SoT (often lag releases)",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['1.7.0']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=1.7.0 matches code SoT (esp32.io-control.ino)",
           "evidence": ""
         },
         {
@@ -731,9 +881,39 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=1.9.0 code=1.9.0 (esp32.communicator.ino)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=1.9.0 ref=1.9.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=1.9.0 ref=1.9.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "PASS",
+          "message": "EXPECTED_DIFFERENCE: tag=1.5.0 vs ref=1.9.0 — tags are not version SoT (often lag releases)",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['1.9.0']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=1.9.0 matches code SoT (esp32.communicator.ino)",
           "evidence": ""
         },
         {
@@ -857,9 +1037,39 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=2.5.0 code=2.5.0 (esp32.webradio.ino)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=2.5.0 ref=2.5.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=2.5.0 ref=2.5.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "N/A",
+          "message": "NOT_APPLICABLE: no git tag or no ref",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['2.5.0']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=2.5.0 matches code SoT (esp32.webradio.ino)",
           "evidence": ""
         },
         {
@@ -983,9 +1193,39 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=1.10.5 code=1.10.5 (include/BuildFlags.h)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=1.10.5 ref=1.10.5",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=1.10.5 ref=1.10.5",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "N/A",
+          "message": "NOT_APPLICABLE: no git tag or no ref",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['1.10.5']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=1.10.5 matches code SoT (include/BuildFlags.h)",
           "evidence": ""
         },
         {
@@ -1119,9 +1359,39 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=0.3.3 code=0.3.3 (include/BuildFlags.h)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=0.3.3 ref=0.3.3",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=0.3.3 ref=0.3.3",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "PASS",
+          "message": "EXPECTED_DIFFERENCE: tag=0.3.1 vs ref=0.3.3 — tags are not version SoT (often lag releases)",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['0.3.3']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=0.3.3 matches code SoT (include/BuildFlags.h)",
           "evidence": ""
         },
         {
@@ -1248,9 +1518,39 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=0.1.5 code=0.1.5 (include/BuildFlags.h)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=0.1.5 ref=0.1.5",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=0.1.5 ref=0.1.5",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "N/A",
+          "message": "NOT_APPLICABLE: no git tag or no ref",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['0.1.5']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=0.1.5 matches code SoT (include/BuildFlags.h)",
           "evidence": ""
         },
         {
@@ -1379,9 +1679,39 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=0.5.0 code=0.5.0 (esp32.MeterMaster.ino)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=0.5.0 ref=0.5.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=0.5.0 ref=0.5.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "N/A",
+          "message": "NOT_APPLICABLE: no git tag or no ref",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['0.5.0']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=0.5.0 matches code SoT (esp32.MeterMaster.ino)",
           "evidence": ""
         },
         {
@@ -1503,9 +1833,45 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=0.3.46 code=0.3.46 (firmware/platformio.ini)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "REVIEW",
+          "message": "DRIFT: badge=0.3.41 ref=0.3.46",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "REVIEW",
+          "message": "DRIFT: current=0.3.41 ref=0.3.46",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "N/A",
+          "message": "NOT_APPLICABLE: no git tag or no ref",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:multi_env",
+          "status": "PASS",
+          "message": "EXPECTED_DIFFERENCE: multiple code versions present: ['0.2.31', '0.3.41', '0.3.46']",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['0.2.31', '0.3.41', '0.3.46']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=0.3.46 matches code SoT (firmware/platformio.ini)",
           "evidence": ""
         },
         {
@@ -1549,6 +1915,8 @@
         "description: No bold one-liner or blockquote near header",
         "overview: Overview/Überblick heading not found (recommended)",
         "license_file: MISSING LICENSE — known special case; do not invent GPL/MIT",
+        "version_drift:badge_vs_catalog_or_code: DRIFT: badge=0.3.41 ref=0.3.46",
+        "version_drift:readme_current_vs_ref: DRIFT: current=0.3.41 ref=0.3.46",
         "build_badge: Workflows exist but no Build badge (optional)"
       ],
       "errors": [],
@@ -1644,9 +2012,45 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=0.3.20 code=0.3.20 (VERSION)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=0.3.20 ref=0.3.20",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=0.3.20 ref=0.3.20",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "N/A",
+          "message": "NOT_APPLICABLE: no git tag or no ref",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:multi_env",
+          "status": "PASS",
+          "message": "EXPECTED_DIFFERENCE: multiple code versions present: ['0.3.2', '0.3.20', '0.3.20-classic-scaffold', '0.3.21']",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['0.3.2', '0.3.20', '0.3.20-classic-scaffold', '0.3.21']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=0.3.20 matches code SoT (VERSION)",
           "evidence": ""
         },
         {
@@ -1782,9 +2186,45 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=0.0.52 code=0.0.52 (VERSION)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=0.0.52 ref=0.0.52",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=0.0.52 ref=0.0.52",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "PASS",
+          "message": "EXPECTED_DIFFERENCE: tag=0.0.1 vs ref=0.0.52 — tags are not version SoT (often lag releases)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:multi_env",
+          "status": "PASS",
+          "message": "EXPECTED_DIFFERENCE: multiple code versions present: ['0.0.3', '0.0.52']",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['0.0.3', '0.0.52']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=0.0.52 matches code SoT (VERSION)",
           "evidence": ""
         },
         {
@@ -2041,14 +2481,38 @@
         },
         {
           "check": "version_badge",
-          "status": "WARN",
-          "message": "Version badge missing",
+          "status": "N/A",
+          "message": "Version badge not required (catalog expects_version_badge=false)",
           "evidence": ""
         },
         {
-          "check": "version_consistency",
-          "status": "REVIEW",
-          "message": "Code version 0.4.61-dev but no badge",
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=0.4.61-dev code=0.4.61-dev (include/BuildFlags.h)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge",
+          "status": "N/A",
+          "message": "NOT_APPLICABLE: no version badge in README",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=0.4.61-dev ref=0.4.61-dev",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "N/A",
+          "message": "NOT_APPLICABLE: no git tag or no ref",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=0.4.61-dev matches code SoT (include/BuildFlags.h)",
           "evidence": ""
         },
         {
@@ -2084,12 +2548,12 @@
       ],
       "warnings": [
         "description: No bold one-liner or blockquote near header",
-        "overview: Overview/Überblick heading not found (recommended)",
-        "version_badge: Version badge missing",
-        "version_consistency: Code version 0.4.61-dev but no badge"
+        "overview: Overview/Überblick heading not found (recommended)"
       ],
       "errors": [],
-      "special_cases": [],
+      "special_cases": [
+        "dev_stream_no_shields_badge"
+      ],
       "overall": "PASS WITH REVIEW"
     },
     {
@@ -2177,9 +2641,39 @@
           "evidence": ""
         },
         {
+          "check": "version_drift:catalog_vs_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: catalog=0.3.26-dev code=0.3.26-dev (include/BuildFlags.h)",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:badge_vs_catalog_or_code",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=0.3.26-dev ref=0.3.26-dev",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:readme_current_vs_ref",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=0.3.26-dev ref=0.3.26-dev",
+          "evidence": ""
+        },
+        {
+          "check": "version_drift:git_tag",
+          "status": "PASS",
+          "message": "EXPECTED_DIFFERENCE: tag=0.1.1 vs ref=0.3.26-dev — tags are not version SoT (often lag releases)",
+          "evidence": ""
+        },
+        {
           "check": "version_consistency",
           "status": "PASS",
           "message": "Badge aligns with code version(s) ['0.3.26-dev']",
+          "evidence": ""
+        },
+        {
+          "check": "version_catalog",
+          "status": "PASS",
+          "message": "catalog.version=0.3.26-dev matches code SoT (include/BuildFlags.h)",
           "evidence": ""
         },
         {

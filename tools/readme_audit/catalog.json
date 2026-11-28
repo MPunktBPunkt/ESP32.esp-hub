@@ -16,7 +16,13 @@
       "special_cases": [
         "family_entry_readme"
       ],
-      "screenshot_expectation": "optional"
+      "screenshot_expectation": "optional",
+      "version": "1.12.0",
+      "version_source": "esp-hub-base/ProjectConfig.h",
+      "version_candidates": [
+        "1.12.0"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "iobroker.esp-hub",
@@ -28,8 +34,15 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
+      "version_policy": "package",
       "special_cases": [],
-      "screenshot_expectation": "recommended"
+      "screenshot_expectation": "recommended",
+      "version": "0.5.15",
+      "version_source": "package.json",
+      "version_candidates": [
+        "0.5.15"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "esp32.wireguard",
@@ -42,7 +55,13 @@
       "expects_donate": true,
       "expects_version_badge": true,
       "special_cases": [],
-      "screenshot_expectation": "optional"
+      "screenshot_expectation": "optional",
+      "version": "0.4.9",
+      "version_source": "esp32.wireguard/ProjectConfig.h",
+      "version_candidates": [
+        "0.4.9"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "esp32.network",
@@ -55,7 +74,13 @@
       "expects_donate": true,
       "expects_version_badge": true,
       "special_cases": [],
-      "screenshot_expectation": "optional"
+      "screenshot_expectation": "optional",
+      "version": "1.7.0",
+      "version_source": "esp32.network.ino",
+      "version_candidates": [
+        "1.7.0"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "esp32.io-control",
@@ -68,7 +93,13 @@
       "expects_donate": true,
       "expects_version_badge": true,
       "special_cases": [],
-      "screenshot_expectation": "recommended"
+      "screenshot_expectation": "recommended",
+      "version": "1.7.0",
+      "version_source": "esp32.io-control.ino",
+      "version_candidates": [
+        "1.7.0"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "esp32.communicator",
@@ -81,7 +112,13 @@
       "expects_donate": true,
       "expects_version_badge": true,
       "special_cases": [],
-      "screenshot_expectation": "optional"
+      "screenshot_expectation": "optional",
+      "version": "1.9.0",
+      "version_source": "esp32.communicator.ino",
+      "version_candidates": [
+        "1.9.0"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "esp32.webradio",
@@ -94,7 +131,13 @@
       "expects_donate": true,
       "expects_version_badge": true,
       "special_cases": [],
-      "screenshot_expectation": "blocked"
+      "screenshot_expectation": "blocked",
+      "version": "2.5.0",
+      "version_source": "esp32.webradio.ino",
+      "version_candidates": [
+        "2.5.0"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "esp32.rfmonitor",
@@ -109,7 +152,13 @@
       "special_cases": [
         "hard_boundaries"
       ],
-      "screenshot_expectation": "recommended"
+      "screenshot_expectation": "recommended",
+      "version": "1.10.5",
+      "version_source": "include/BuildFlags.h",
+      "version_candidates": [
+        "1.10.5"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "esp32.heartrate",
@@ -125,7 +174,13 @@
         "hard_boundaries",
         "de_license_heading"
       ],
-      "screenshot_expectation": "optional"
+      "screenshot_expectation": "optional",
+      "version": "0.3.3",
+      "version_source": "include/BuildFlags.h",
+      "version_candidates": [
+        "0.3.3"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "esp32.ftmsprobe",
@@ -140,7 +195,13 @@
       "special_cases": [
         "missing_license_file"
       ],
-      "screenshot_expectation": "optional"
+      "screenshot_expectation": "optional",
+      "version": "0.1.5",
+      "version_source": "include/BuildFlags.h",
+      "version_candidates": [
+        "0.1.5"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "esp32.MeterMaster",
@@ -155,7 +216,13 @@
       "special_cases": [
         "mit_license"
       ],
-      "screenshot_expectation": "recommended"
+      "screenshot_expectation": "recommended",
+      "version": "0.5.0",
+      "version_source": "esp32.MeterMaster.ino",
+      "version_candidates": [
+        "0.5.0"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "hu-probe",
@@ -172,7 +239,15 @@
         "hard_boundaries",
         "lab_validation"
       ],
-      "screenshot_expectation": "optional"
+      "screenshot_expectation": "optional",
+      "version": "0.3.46",
+      "version_source": "firmware/platformio.ini",
+      "version_candidates": [
+        "0.2.31",
+        "0.3.41",
+        "0.3.46"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "esp32.bt-analyzer",
@@ -184,12 +259,22 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
+      "version_policy": "version_file",
       "special_cases": [
         "mit_license",
         "hard_boundaries",
         "lab_validation"
       ],
-      "screenshot_expectation": "recommended"
+      "screenshot_expectation": "recommended",
+      "version": "0.3.20",
+      "version_source": "VERSION",
+      "version_candidates": [
+        "0.3.2",
+        "0.3.20",
+        "0.3.20-classic-scaffold",
+        "0.3.21"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "esp32.usb-analyzer",
@@ -201,12 +286,20 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
+      "version_policy": "version_file",
       "special_cases": [
         "mit_license",
         "hard_boundaries",
         "lab_validation"
       ],
-      "screenshot_expectation": "recommended"
+      "screenshot_expectation": "recommended",
+      "version": "0.0.52",
+      "version_source": "VERSION",
+      "version_candidates": [
+        "0.0.3",
+        "0.0.52"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "esp32.bt-gateway",
@@ -221,7 +314,11 @@
       "special_cases": [
         "planning_no_firmware"
       ],
-      "screenshot_expectation": "not_useful"
+      "screenshot_expectation": "not_useful",
+      "version": null,
+      "version_source": null,
+      "version_candidates": [],
+      "version_status": "NOT_APPLICABLE"
     },
     {
       "id": "esp32.pidrive",
@@ -232,9 +329,18 @@
       "layout": "esphub/esp32.pidrive",
       "has_web_ui": true,
       "expects_donate": true,
-      "expects_version_badge": true,
-      "special_cases": [],
-      "screenshot_expectation": "optional"
+      "expects_version_badge": false,
+      "version_policy": "firmware",
+      "special_cases": [
+        "dev_stream_no_shields_badge"
+      ],
+      "screenshot_expectation": "optional",
+      "version": "0.4.61-dev",
+      "version_source": "include/BuildFlags.h",
+      "version_candidates": [
+        "0.4.61-dev"
+      ],
+      "version_status": "OK"
     },
     {
       "id": "esp32.ergo",
@@ -250,7 +356,17 @@
         "de_license_heading",
         "hard_boundaries"
       ],
-      "screenshot_expectation": "recommended"
+      "screenshot_expectation": "recommended",
+      "version": "0.3.26-dev",
+      "version_source": "include/BuildFlags.h",
+      "version_candidates": [
+        "0.3.26-dev"
+      ],
+      "version_status": "OK"
     }
-  ]
+  ],
+  "version_sync": {
+    "tool": "tools/readme_audit/catalog_sync.py",
+    "note": "version / version_source / version_candidates are generated from repo SoT; all other repo fields are handwritten static metadata."
+  }
 }

@@ -1,0 +1,413 @@
+{
+  "generated_at": "2026-11-28T13:18:18Z",
+  "repositories": [
+    {
+      "repo_id": "ESP32.esp-hub",
+      "path": "/home/martin/projects/esphub/ESP32.esp-hub",
+      "policy": "firmware",
+      "primary": "1.12.0",
+      "primary_source": "esp-hub-base/ProjectConfig.h",
+      "all_values": [
+        "1.12.0"
+      ],
+      "badge": "1.12.0",
+      "readme_current": "1.12.0",
+      "git_tag": null,
+      "hits": [
+        {
+          "source": "esp-hub-base/ProjectConfig.h",
+          "value": "1.12.0",
+          "kind": "firmware"
+        }
+      ]
+    },
+    {
+      "repo_id": "iobroker.esp-hub",
+      "path": "/home/martin/projects/esphub/iobroker.esp-hub",
+      "policy": "package",
+      "primary": "0.5.15",
+      "primary_source": "package.json",
+      "all_values": [
+        "0.5.15"
+      ],
+      "badge": "0.5.15",
+      "readme_current": "0.5.15",
+      "git_tag": "0.5.10",
+      "hits": [
+        {
+          "source": "package.json",
+          "value": "0.5.15",
+          "kind": "package"
+        },
+        {
+          "source": "io-package.json",
+          "value": "0.5.15",
+          "kind": "package"
+        }
+      ]
+    },
+    {
+      "repo_id": "esp32.wireguard",
+      "path": "/home/martin/projects/esphub/esp32.wireguard",
+      "policy": "firmware",
+      "primary": "0.4.9",
+      "primary_source": "esp32.wireguard/ProjectConfig.h",
+      "all_values": [
+        "0.4.9"
+      ],
+      "badge": "0.4.9",
+      "readme_current": "0.4.9",
+      "git_tag": "0.4.9",
+      "hits": [
+        {
+          "source": "esp32.wireguard/ProjectConfig.h",
+          "value": "0.4.9",
+          "kind": "firmware"
+        }
+      ]
+    },
+    {
+      "repo_id": "esp32.network",
+      "path": "/home/martin/projects/esphub/nodes/esp32.network",
+      "policy": "firmware",
+      "primary": "1.7.0",
+      "primary_source": "esp32.network.ino",
+      "all_values": [
+        "1.7.0"
+      ],
+      "badge": "1.7.0",
+      "readme_current": "1.7.0",
+      "git_tag": null,
+      "hits": [
+        {
+          "source": "esp32.network.ino",
+          "value": "1.7.0",
+          "kind": "firmware"
+        }
+      ]
+    },
+    {
+      "repo_id": "esp32.io-control",
+      "path": "/home/martin/projects/esphub/nodes/esp32.io-control",
+      "policy": "firmware",
+      "primary": "1.7.0",
+      "primary_source": "esp32.io-control.ino",
+      "all_values": [
+        "1.7.0"
+      ],
+      "badge": "1.7.0",
+      "readme_current": "1.7.0",
+      "git_tag": "1.3.3",
+      "hits": [
+        {
+          "source": "esp32.io-control.ino",
+          "value": "1.7.0",
+          "kind": "firmware"
+        }
+      ]
+    },
+    {
+      "repo_id": "esp32.communicator",
+      "path": "/home/martin/projects/esphub/nodes/esp32.communicator",
+      "policy": "firmware",
+      "primary": "1.9.0",
+      "primary_source": "esp32.communicator.ino",
+      "all_values": [
+        "1.9.0"
+      ],
+      "badge": "1.9.0",
+      "readme_current": "1.9.0",
+      "git_tag": "1.5.0",
+      "hits": [
+        {
+          "source": "esp32.communicator.ino",
+          "value": "1.9.0",
+          "kind": "firmware"
+        }
+      ]
+    },
+    {
+      "repo_id": "esp32.webradio",
+      "path": "/home/martin/projects/esphub/nodes/esp32.webradio",
+      "policy": "firmware",
+      "primary": "2.5.0",
+      "primary_source": "esp32.webradio.ino",
+      "all_values": [
+        "2.5.0"
+      ],
+      "badge": "2.5.0",
+      "readme_current": "2.5.0",
+      "git_tag": null,
+      "hits": [
+        {
+          "source": "esp32.webradio.ino",
+          "value": "2.5.0",
+          "kind": "firmware"
+        }
+      ]
+    },
+    {
+      "repo_id": "esp32.rfmonitor",
+      "path": "/home/martin/projects/esphub/nodes/esp32.rfmonitor",
+      "policy": "firmware",
+      "primary": "1.10.5",
+      "primary_source": "include/BuildFlags.h",
+      "all_values": [
+        "1.10.5"
+      ],
+      "badge": "1.10.5",
+      "readme_current": "1.10.5",
+      "git_tag": null,
+      "hits": [
+        {
+          "source": "include/BuildFlags.h",
+          "value": "1.10.5",
+          "kind": "firmware"
+        },
+        {
+          "source": "platformio.ini",
+          "value": "1.10.5",
+          "kind": "firmware"
+        }
+      ]
+    },
+    {
+      "repo_id": "esp32.heartrate",
+      "path": "/home/martin/projects/esphub/nodes/esp32.heartrate",
+      "policy": "firmware",
+      "primary": "0.3.3",
+      "primary_source": "include/BuildFlags.h",
+      "all_values": [
+        "0.3.3"
+      ],
+      "badge": "0.3.3",
+      "readme_current": "0.3.3",
+      "git_tag": "0.3.1",
+      "hits": [
+        {
+          "source": "include/BuildFlags.h",
+          "value": "0.3.3",
+          "kind": "firmware"
+        },
+        {
+          "source": "platformio.ini",
+          "value": "0.3.3",
+          "kind": "firmware"
+        }
+      ]
+    },
+    {
+      "repo_id": "esp32.ftmsprobe",
+      "path": "/home/martin/projects/esphub/nodes/esp32.ftmsprobe",
+      "policy": "firmware",
+      "primary": "0.1.5",
+      "primary_source": "include/BuildFlags.h",
+      "all_values": [
+        "0.1.5"
+      ],
+      "badge": "0.1.5",
+      "readme_current": "0.1.5",
+      "git_tag": null,
+      "hits": [
+        {
+          "source": "include/BuildFlags.h",
+          "value": "0.1.5",
+          "kind": "firmware"
+        },
+        {
+          "source": "platformio.ini",
+          "value": "0.1.5",
+          "kind": "firmware"
+        }
+      ]
+    },
+    {
+      "repo_id": "esp32.MeterMaster",
+      "path": "/home/martin/projects/esphub/nodes/esp32.MeterMaster",
+      "policy": "firmware",
+      "primary": "0.5.0",
+      "primary_source": "esp32.MeterMaster.ino",
+      "all_values": [
+        "0.5.0"
+      ],
+      "badge": "0.5.0",
+      "readme_current": "0.5.0",
+      "git_tag": null,
+      "hits": [
+        {
+          "source": "esp32.MeterMaster.ino",
+          "value": "0.5.0",
+          "kind": "firmware"
+        }
+      ]
+    },
+    {
+      "repo_id": "hu-probe",
+      "path": "/home/martin/projects/hu-probe",
+      "policy": "firmware",
+      "primary": "0.3.46",
+      "primary_source": "firmware/platformio.ini",
+      "all_values": [
+        "0.2.31",
+        "0.3.41",
+        "0.3.46"
+      ],
+      "badge": "0.3.41",
+      "readme_current": "0.3.41",
+      "git_tag": null,
+      "hits": [
+        {
+          "source": "firmware/include/BuildFlags.h",
+          "value": "0.2.31",
+          "kind": "firmware"
+        },
+        {
+          "source": "firmware/platformio.ini",
+          "value": "0.3.41",
+          "kind": "firmware"
+        },
+        {
+          "source": "firmware/platformio.ini",
+          "value": "0.3.46",
+          "kind": "firmware"
+        }
+      ]
+    },
+    {
+      "repo_id": "esp32.bt-analyzer",
+      "path": "/home/martin/projects/bt-analyzer",
+      "policy": "version_file",
+      "primary": "0.3.20",
+      "primary_source": "VERSION",
+      "all_values": [
+        "0.3.2",
+        "0.3.20",
+        "0.3.20-classic-scaffold",
+        "0.3.21"
+      ],
+      "badge": "0.3.20",
+      "readme_current": "0.3.20",
+      "git_tag": null,
+      "hits": [
+        {
+          "source": "firmware/analyzer-node/include/ProjectConfig.h",
+          "value": "0.3.2",
+          "kind": "firmware"
+        },
+        {
+          "source": "firmware/analyzer-node/platformio.ini",
+          "value": "0.3.20-classic-scaffold",
+          "kind": "firmware"
+        },
+        {
+          "source": "firmware/analyzer-node/platformio.ini",
+          "value": "0.3.21",
+          "kind": "firmware"
+        },
+        {
+          "source": "firmware/analyzer-node/platformio.ini",
+          "value": "0.3.20",
+          "kind": "firmware"
+        },
+        {
+          "source": "VERSION",
+          "value": "0.3.20",
+          "kind": "version_file"
+        }
+      ]
+    },
+    {
+      "repo_id": "esp32.usb-analyzer",
+      "path": "/home/martin/projects/usb-analyzer",
+      "policy": "version_file",
+      "primary": "0.0.52",
+      "primary_source": "VERSION",
+      "all_values": [
+        "0.0.3",
+        "0.0.52"
+      ],
+      "badge": "0.0.52",
+      "readme_current": "0.0.52",
+      "git_tag": "0.0.1",
+      "hits": [
+        {
+          "source": "firmware/analyzer-node/include/ProjectConfig.h",
+          "value": "0.0.3",
+          "kind": "firmware"
+        },
+        {
+          "source": "firmware/analyzer-node/platformio.ini",
+          "value": "0.0.52",
+          "kind": "firmware"
+        },
+        {
+          "source": "VERSION",
+          "value": "0.0.52",
+          "kind": "version_file"
+        }
+      ]
+    },
+    {
+      "repo_id": "esp32.bt-gateway",
+      "path": "/home/martin/projects/esphub/esp32.bt-gateway",
+      "policy": "none",
+      "primary": null,
+      "primary_source": null,
+      "all_values": [],
+      "badge": null,
+      "readme_current": null,
+      "git_tag": null,
+      "hits": []
+    },
+    {
+      "repo_id": "esp32.pidrive",
+      "path": "/home/martin/projects/esphub/esp32.pidrive",
+      "policy": "firmware",
+      "primary": "0.4.61-dev",
+      "primary_source": "include/BuildFlags.h",
+      "all_values": [
+        "0.4.61-dev"
+      ],
+      "badge": null,
+      "readme_current": "0.4.61-dev",
+      "git_tag": null,
+      "hits": [
+        {
+          "source": "include/BuildFlags.h",
+          "value": "0.4.61-dev",
+          "kind": "firmware"
+        },
+        {
+          "source": "platformio.ini",
+          "value": "0.4.61-dev",
+          "kind": "firmware"
+        }
+      ]
+    },
+    {
+      "repo_id": "esp32.ergo",
+      "path": "/home/martin/projects/esphub/esp32.ergo",
+      "policy": "firmware",
+      "primary": "0.3.26-dev",
+      "primary_source": "include/BuildFlags.h",
+      "all_values": [
+        "0.3.26-dev"
+      ],
+      "badge": "0.3.26-dev",
+      "readme_current": "0.3.26-dev",
+      "git_tag": "0.1.1",
+      "hits": [
+        {
+          "source": "include/BuildFlags.h",
+          "value": "0.3.26-dev",
+          "kind": "firmware"
+        },
+        {
+          "source": "platformio.ini",
+          "value": "0.3.26-dev",
+          "kind": "firmware"
+        }
+      ]
+    }
+  ]
+}

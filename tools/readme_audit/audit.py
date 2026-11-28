@@ -21,7 +21,17 @@ from dataclasses import dataclass, field, asdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
-from urllib.parse import unquote, urlparse
+from urllib.parse import urlparse
+
+_TOOL_DIR = Path(__file__).resolve().parent
+if str(_TOOL_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOL_DIR))
+
+from versions import (  # noqa: E402
+    discover_versions,
+    drift_status,
+    versions_aligned,
+)
 
 SEVERITIES = ("PASS", "WARN", "FAIL", "REVIEW", "N/A")
 
@@ -39,11 +49,6 @@ VERSION_BADGE_RE = re.compile(
 DONATE_URL_RE = re.compile(
     r"https://www\.paypal\.com/donate/\?[^\s\)\"']+", re.I
 )
-FW_VERSION_RE = re.compile(
-    r'FW_VERSION\s*(?:=\s*)?(?:\\"|")([0-9][^"\\]+)(?:\\"|")'
-)
-PKG_VERSION_RE = re.compile(r'"version"\s*:\s*"([^"]+)"')
-
 LICENSE_HEADINGS = {
     "license & support",
     "lizenz & support",
@@ -192,11 +197,6 @@ def resolve_repo_path(entry: dict[str, Any], esphub: Path, projects: Path) -> Pa
     return None
 
 
-def decode_badge_version(raw: str) -> str:
-    # shields encodes '-' as '--'
-    return unquote(raw.replace("--", "-"))
-
-
 def headings(text: str) -> list[str]:
     return [m.group(1).strip() for m in HEADING_RE.finditer(text)]
 
@@ -235,52 +235,12 @@ def classify_url(url: str) -> str:
     return "LOCAL-ASSET" if url.startswith(("docs/", "./", "../")) or "/" in url or "." in url else "INTERNAL"
 
 
-def find_code_versions(repo: Path) -> set[str]:
-    """Collect FW_VERSION / package.json versions (may be multiple env variants)."""
-    versions: set[str] = set()
-    pkg = repo / "package.json"
-    if pkg.exists():
-        m = PKG_VERSION_RE.search(pkg.read_text(errors="ignore"))
-        if m:
-            versions.add(m.group(1))
-    candidates: list[Path] = []
-    for pat in (
-        "**/ProjectConfig.h",
-        "**/BuildFlags.h",
-        "**/platformio.ini",
-        "**/*.ino",
-    ):
-        candidates.extend(repo.glob(pat))
-    for f in candidates[:80]:
-        if any(p in f.parts for p in (".pio", "node_modules", ".git", "dist", "libraries")):
-            continue
-        try:
-            t = f.read_text(errors="ignore")
-        except OSError:
-            continue
-        if f.name == "platformio.ini":
-            for m in re.finditer(r'-DFW_VERSION=\\"([^\\]+)\\"', t):
-                versions.add(m.group(1))
-            for m in re.finditer(r"-DFW_VERSION=\"([^\"]+)\"", t):
-                versions.add(m.group(1))
-        else:
-            for m in FW_VERSION_RE.finditer(t):
-                versions.add(m.group(1))
-    return versions
-
-
-def pick_primary_version(versions: set[str]) -> str | None:
-    if not versions:
-        return None
-
-    def key(v: str) -> tuple:
-        core = re.split(r"[-+]", v, maxsplit=1)[0]
-        parts = []
-        for p in core.split("."):
-            parts.append(int(p) if p.isdigit() else 0)
-        return (tuple(parts), len(v), v)
-
-    return sorted(versions, key=key)[-1]
+def find_code_versions(repo: Path, entry: dict[str, Any] | None = None) -> set[str]:
+    """Collect code versions via shared discovery (policy-aware when entry given)."""
+    if entry is None:
+        entry = {"id": repo.name, "version_policy": "firmware", "special_cases": []}
+    snap = discover_versions(entry, repo)
+    return set(snap.all_values)
 
 
 def sniff_license_kind(repo: Path) -> str | None:
@@ -545,25 +505,32 @@ def audit_repo(
                 )
             )
 
-    # Version badge vs code
-    badge_m = VERSION_BADGE_RE.search(text)
-    badge_ver = decode_badge_version(badge_m.group(1)) if badge_m else None
-    code_versions = find_code_versions(repo_path)
-    code_ver = pick_primary_version(code_versions)
+    # Version badge / catalog / code drift (shared discovery)
+    snap = discover_versions(entry, repo_path)
+    badge_ver = snap.badge
+    code_versions = set(snap.all_values)
+    code_ver = snap.primary
+    catalog_ver = entry.get("version")
     expects_badge = entry.get("expects_version_badge", True)
-    if "planning_no_firmware" in result.special_cases:
+    if "planning_no_firmware" in result.special_cases or snap.policy == "none":
         result.add(Finding("version", "N/A", "Planning / no firmware version yet"))
-    elif not expects_badge:
-        result.add(Finding("version", "N/A", "Version badge not required"))
     else:
-        if not badge_ver:
-            result.add(Finding("version_badge", "WARN", "Version badge missing"))
+        if expects_badge:
+            if not badge_ver:
+                result.add(Finding("version_badge", "WARN", "Version badge missing"))
+            else:
+                result.add(Finding("version_badge", "PASS", f"Badge version {badge_ver}"))
         else:
-            result.add(Finding("version_badge", "PASS", f"Badge version {badge_ver}"))
-        # Releases current version
-        rel_m = re.search(r"Current version:\s*\*\*([^*]+)\*\*", text)
-        rel_ver = rel_m.group(1).strip() if rel_m else None
-        if badge_ver and rel_ver and badge_ver not in rel_ver and rel_ver not in badge_ver:
+            result.add(
+                Finding(
+                    "version_badge",
+                    "N/A",
+                    "Version badge not required (catalog expects_version_badge=false)",
+                )
+            )
+
+        rel_ver = snap.readme_current
+        if badge_ver and rel_ver and not versions_aligned(badge_ver, rel_ver):
             result.add(
                 Finding(
                     "version_consistency",
@@ -571,11 +538,26 @@ def audit_repo(
                     f"Badge ({badge_ver}) vs Releases ({rel_ver}) differ",
                 )
             )
-        if code_versions and badge_ver:
-            aligned = any(
-                v == badge_ver or badge_ver in v or v.startswith(badge_ver)
-                for v in code_versions
-            )
+
+        # Structured drift vs catalog SoT field (filled by catalog_sync.py)
+        for row in drift_status(catalog_ver if isinstance(catalog_ver, str) else None, snap):
+            pair = row["pair"]
+            st = row["status"]
+            detail = row["detail"]
+            if st == "CONFIRMED_MATCH":
+                result.add(Finding(f"version_drift:{pair}", "PASS", f"{st}: {detail}"))
+            elif st == "DRIFT":
+                # Real documentation/code mismatch — REVIEW, never auto-edit
+                result.add(Finding(f"version_drift:{pair}", "REVIEW", f"{st}: {detail}"))
+            elif st == "EXPECTED_DIFFERENCE":
+                result.add(Finding(f"version_drift:{pair}", "PASS", f"{st}: {detail}"))
+            elif st == "UNKNOWN":
+                result.add(Finding(f"version_drift:{pair}", "WARN", f"{st}: {detail}"))
+            else:  # NOT_APPLICABLE
+                result.add(Finding(f"version_drift:{pair}", "N/A", f"{st}: {detail}"))
+
+        if code_versions and badge_ver and expects_badge:
+            aligned = any(versions_aligned(badge_ver, v) for v in code_versions)
             if aligned:
                 result.add(
                     Finding(
@@ -592,7 +574,7 @@ def audit_repo(
                         f"Badge {badge_ver} vs code {sorted(code_versions)} — do not auto-change",
                     )
                 )
-        elif code_ver and not badge_ver:
+        elif code_ver and not badge_ver and expects_badge:
             result.add(
                 Finding(
                     "version_consistency",
@@ -606,6 +588,22 @@ def audit_repo(
                     "version_consistency",
                     "WARN",
                     "Badge present but FW_VERSION/package version not uniquely resolved",
+                )
+            )
+        if catalog_ver and code_ver and not versions_aligned(str(catalog_ver), code_ver):
+            result.add(
+                Finding(
+                    "version_catalog",
+                    "REVIEW",
+                    f"catalog.version={catalog_ver} stale vs code={code_ver}; run catalog_sync.py",
+                )
+            )
+        elif catalog_ver and code_ver:
+            result.add(
+                Finding(
+                    "version_catalog",
+                    "PASS",
+                    f"catalog.version={catalog_ver} matches code SoT ({snap.primary_source})",
                 )
             )
 
@@ -978,7 +976,18 @@ def phase2_result_block(results: list[RepoResult]) -> str:
     )
     don_p, don_w, _ = repo_bucket({"donate", "donate_placement"})
     ta_p, ta_w, ta_f = repo_bucket({"technology_audit"})
-    vp, vw, vf = repo_bucket({"version", "version_badge", "version_consistency"})
+    # Include version_drift:* and version_catalog
+    ver_review = sum(
+        1
+        for r in results
+        if any(
+            c.check.startswith("version") and c.status in {"REVIEW", "WARN", "FAIL"}
+            for c in r.checks
+        )
+    )
+    vp = len(results) - ver_review
+    vw = ver_review
+    vf = 0
     secp, secw, _ = repo_bucket({"secrets"})
     shot_p = shot_w = shot_f = shot_na = 0
     for r in results:

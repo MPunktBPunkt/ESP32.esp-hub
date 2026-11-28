@@ -222,7 +222,7 @@ commit / PR
 | **B. Group-A Screenshot Expansion** | After live targets exist (rfmonitor/io-control/usb-analyzer lab) |
 | **C. Technology-Audit ↔ README deeper sync** | When claim coverage gaps matter more than catalog drift |
 
-**Recommendation:** **Phase 5 = A (Catalog Automation)** — reduces ongoing manual error without requiring lab hardware. Screenshot expansion remains demand-driven.
+**Recommendation (Phase 4):** **Phase 5 = A (Catalog Automation)** — done; see [`PROJECT-CATALOG-AUTOMATION.md`](PROJECT-CATALOG-AUTOMATION.md). Screenshot expansion remains demand-driven.
 
 ---
 

@@ -8,7 +8,7 @@
 
 `MPunktBPunkt ESP32 · PLATFORM`
 
-README layout for the family: [`README-DESIGN.md`](README-DESIGN.md) · Documentation system: [`docs/README-DOCUMENTATION-SYSTEM-AUDIT.md`](docs/README-DOCUMENTATION-SYSTEM-AUDIT.md) · Historical migration record: [`docs/README-MIGRATION-PLAN.md`](docs/README-MIGRATION-PLAN.md).
+README layout for the family: [`README-DESIGN.md`](README-DESIGN.md) · Documentation system: [`docs/README-DOCUMENTATION-SYSTEM-AUDIT.md`](docs/README-DOCUMENTATION-SYSTEM-AUDIT.md) · Catalog versions: [`docs/PROJECT-CATALOG-AUTOMATION.md`](docs/PROJECT-CATALOG-AUTOMATION.md) · Historical migration record: [`docs/README-MIGRATION-PLAN.md`](docs/README-MIGRATION-PLAN.md).
 
 ---
 
@@ -92,6 +92,7 @@ Specialized / Lab / Transport
 
 Partner (kein ESP-Firmware-Repo): [pidrive](https://github.com/MPunktBPunkt/pidrive).
 
+<!-- FAMILY-CATALOG:BEGIN -->
 | Projekt | Klasse | Version | Kurzbeschreibung | Repo |
 |---------|--------|---------|------------------|------|
 | **ESP32.esp-hub** | PLATFORM | 1.12.0 | Heartbeat, Lifecycle, BaseModule+UiTabs, gzip Web-UI, DiagLog, Recovery | [ESP32.esp-hub](https://github.com/MPunktBPunkt/ESP32.esp-hub) |
@@ -105,12 +106,13 @@ Partner (kein ESP-Firmware-Repo): [pidrive](https://github.com/MPunktBPunkt/pidr
 | **esp32.heartrate** | HUB NODE | 0.3.3 | BLE-HF-Gateway (Polar H9), Sessions, Export, Hub | [esp32.heartrate](https://github.com/MPunktBPunkt/esp32.heartrate) |
 | **esp32.ftmsprobe** | HUB NODE | 0.1.5 | Fernsteuerbarer GATT/FTMS-Explorer (Ergo-Labor) | [esp32.ftmsprobe](https://github.com/MPunktBPunkt/esp32.ftmsprobe) |
 | **esp32.MeterMaster** | HUB NODE | 0.5.0 | OLED-Zähleranzeige für MeterMaster + optional Hub-Heartbeat | [esp32.MeterMaster](https://github.com/MPunktBPunkt/esp32.MeterMaster) |
-| **hu-probe** | LAB | 0.3.46 | HU USB-Gadget-Messplattform (MSC/AOA) + Collector + WG | [hu-probe](https://github.com/MPunktBPunkt/hu-probe) |
+| **hu-probe** | LAB / VEHICLE | 0.3.46 | HU USB-Gadget-Messplattform (MSC/AOA) + Collector + WG | [hu-probe](https://github.com/MPunktBPunkt/hu-probe) |
 | **esp32.bt-analyzer** | ANALYZER | 0.3.20 | On-chip Bluetooth HCI analyzer (VHCI) + Lab-UI | [esp32.bt-analyzer](https://github.com/MPunktBPunkt/esp32.bt-analyzer) |
 | **esp32.usb-analyzer** | ANALYZER | 0.0.52 | USB Protocol Analyzer / Soft-MITM Lab (S3×2) | [esp32.usb-analyzer](https://github.com/MPunktBPunkt/esp32.usb-analyzer) |
 | **esp32.bt-gateway** | TRANSPORT | Planung | WiFi→BT Classic A2DP/AVRCP Gateway (PDAP) | [esp32.bt-gateway](https://github.com/MPunktBPunkt/esp32.bt-gateway) |
 | **esp32.pidrive** | TRANSPORT | 0.4.61-dev | USB-Medien-Gadget für PiDrive / Werksradio | [esp32.pidrive](https://github.com/MPunktBPunkt/esp32.pidrive) |
 | **esp32.ergo** | SPECIALIZED | 0.3.26-dev | Trainingsrechner / BLE-ERG für Hammer Varon XTR II | [esp32.ergo](https://github.com/MPunktBPunkt/esp32.ergo) |
+<!-- FAMILY-CATALOG:END -->
 
 ### Was welches Projekt macht
 
