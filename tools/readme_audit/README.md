@@ -6,8 +6,12 @@ Reproducible conformance check against [`README-DESIGN.md`](../../README-DESIGN.
 
 ```bash
 cd ESP32.esp-hub
+./tools/docs-audit.sh
+# equivalent:
 python3 tools/readme_audit/audit.py
 ```
+
+Screenshot capture is **not** part of this command (lab-dependent; see `tools/screenshots/`).
 
 Outputs (generated, overwrite on each run):
 

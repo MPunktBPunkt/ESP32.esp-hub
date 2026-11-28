@@ -2,6 +2,9 @@
 
 Stand: 2026-11-28 · Prior: [`README-SCREENSHOT-PHASE3CF-RESULT.md`](README-SCREENSHOT-PHASE3CF-RESULT.md) · Runner: [`../tools/screenshots/`](../tools/screenshots/)
 
+> **HISTORICAL** Phase-3G–M stabilize/README/audit record. Operative tooling: `tools/screenshots/` + `tools/readme_audit/`.  
+> System map: [`README-DOCUMENTATION-SYSTEM-AUDIT.md`](README-DOCUMENTATION-SYSTEM-AUDIT.md).
+
 ---
 
 ## Runner

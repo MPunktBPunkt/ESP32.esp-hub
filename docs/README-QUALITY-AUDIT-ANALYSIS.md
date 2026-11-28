@@ -2,6 +2,10 @@
 
 Stand: 2026-11-28 · Normative Quelle: [`../README-DESIGN.md`](../README-DESIGN.md) · Phase-1-Matrix: [`README-MIGRATION-PLAN.md`](README-MIGRATION-PLAN.md)
 
+> **HISTORICAL.** Design notes from before the audit generator matured.  
+> Live reports: `docs/readme-audit/` (generated). System map: [`README-DOCUMENTATION-SYSTEM-AUDIT.md`](README-DOCUMENTATION-SYSTEM-AUDIT.md).  
+> Do not dual-maintain findings here.
+
 > Dieser Bericht beschreibt die Bestandsaufnahme **vor** dem Audit-Tool.
 > Laufende Ergebnisse kommen aus dem Generator unter `docs/readme-audit/` (nicht manuell pflegen).
 

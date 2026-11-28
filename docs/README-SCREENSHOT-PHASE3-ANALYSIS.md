@@ -2,6 +2,8 @@
 
 Stand: 2026-11-28 · Normative Quelle: [`../README-DESIGN.md`](../README-DESIGN.md) · Katalog: [`../tools/readme_audit/catalog.json`](../tools/readme_audit/catalog.json)
 
+> **HISTORICAL** Phase-3 pilot inventory. Operative capture docs: [`../tools/screenshots/README.md`](../tools/screenshots/README.md). System map: [`README-DOCUMENTATION-SYSTEM-AUDIT.md`](README-DOCUMENTATION-SYSTEM-AUDIT.md).
+
 > **Scope dieser Datei:** nur Bestandsaufnahme und Klassifikation.  
 > **Nicht** in diesem Schritt: Flash/OTA, Browser-Capture, README-Massenänderungen, Firmware-Änderungen.
 

@@ -230,11 +230,11 @@
       "class_label": "TRANSPORT",
       "audit_slug": "esp32-pidrive",
       "layout": "esphub/esp32.pidrive",
-      "has_web_ui": false,
+      "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
       "special_cases": [],
-      "screenshot_expectation": "not_useful"
+      "screenshot_expectation": "optional"
     },
     {
       "id": "esp32.ergo",

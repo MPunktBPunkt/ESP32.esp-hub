@@ -2,6 +2,9 @@
 
 Stand: 2026-11-28 · Analyse: [`README-SCREENSHOT-PHASE3-ANALYSIS.md`](README-SCREENSHOT-PHASE3-ANALYSIS.md) · Runner: [`../tools/screenshots/`](../tools/screenshots/)
 
+> **HISTORICAL** Phase-3C–F capture pilot record. Do not re-run as a checklist; use `tools/screenshots/` for new work.  
+> System map: [`README-DOCUMENTATION-SYSTEM-AUDIT.md`](README-DOCUMENTATION-SYSTEM-AUDIT.md).
+
 > Scope: realer Playwright-Capture gegen **bereits laufende** WebUIs.  
 > **Kein** Flash/OTA/Firmware-/Config-Change. **Keine** README-Einbindung (Phase 3I).
 

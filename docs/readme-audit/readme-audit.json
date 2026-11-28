@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T11:57:10Z",
+  "generated_at": "2026-11-28T12:14:09Z",
   "design_doc": "README-DESIGN.md",
   "family_donate_url": "https://www.paypal.com/donate/?business=martin%40bchmnn.de&currency_code=EUR",
   "workspace": {
@@ -106,7 +106,7 @@
         {
           "check": "assets",
           "status": "PASS",
-          "message": "Local README targets OK (12 checked)",
+          "message": "Local README targets OK (13 checked)",
           "evidence": ""
         },
         {
@@ -2071,14 +2071,14 @@
         },
         {
           "check": "web_ui",
-          "status": "N/A",
-          "message": "No Web UI expected",
+          "status": "PASS",
+          "message": "Web UI mentioned",
           "evidence": ""
         },
         {
           "check": "screenshots",
           "status": "N/A",
-          "message": "Screenshot not useful for this project class",
+          "message": "No screenshot embed (expectation=optional)",
           "evidence": ""
         }
       ],

@@ -2,6 +2,9 @@
 
 Stand: 2026-11-28 · Design: [`../README-DESIGN.md`](../README-DESIGN.md)
 
+> **HISTORICAL / migration record.** Do not treat this matrix as the live family catalog.  
+> Live SoT: [`../README-DESIGN.md`](../README-DESIGN.md) · [`../tools/readme_audit/catalog.json`](../tools/readme_audit/catalog.json) · System audit: [`README-DOCUMENTATION-SYSTEM-AUDIT.md`](README-DOCUMENTATION-SYSTEM-AUDIT.md).
+
 ## Matrix
 
 | Project | Class | Version | Web-UI | OTA/Hub | CI | LICENSE | Donate (pre) | Screenshots / HW | Audit slug |
