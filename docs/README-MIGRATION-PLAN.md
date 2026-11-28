@@ -31,7 +31,7 @@ Partner: `pidrive` — referenced only, not migrated as ESP firmware.
 1. No prior shared `README-DESIGN.md` — created in this pass.
 2. Hub family table versions were stale (e.g. iobroker 0.5.8, network 1.6.6, missing lab/specialized rows).
 3. Donate URL in use: `https://www.paypal.com/donate/?business=martin%40bchmnn.de&currency_code=EUR` — keep exact.
-4. Screenshot automation: MeterMaster + ergo already have real screenshots. Others: defer — reuse hub OTA later; do not invent images.
+4. Screenshot automation: MeterMaster + ergo already have real screenshots. Others: defer — reuse hub OTA later; do not invent images. Phase 3A/3B inventory + pilots: [`README-SCREENSHOT-PHASE3-ANALYSIS.md`](README-SCREENSHOT-PHASE3-ANALYSIS.md).
 5. `ftmsprobe` / `hu-probe`: no LICENSE file — do not invent; note only. License badges omitted or left unset until a file exists.
 6. Hard boundaries (rfmonitor, analyzers, hu-probe, heartrate) must be preserved.
 

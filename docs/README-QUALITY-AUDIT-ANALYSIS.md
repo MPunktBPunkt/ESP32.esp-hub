@@ -138,3 +138,5 @@ CI: zunächst **Possible** — eine optionale Workflow-Skizze nur im Hub; keine 
 ## 6. Nächster Schritt
 
 Implementierung des Generators gemäß diesem Bericht, einmaliger Lauf, Report committen, Push nur von ESP32.esp-hub (Tooling + Reports). README-Fixes nur bei eindeutigen DESIGN-Verstößen — erwartbar: keine kosmetische Remigration.
+
+**Phase 3A/3B (Screenshots):** Analyse und Pilot-Empfehlung in [`README-SCREENSHOT-PHASE3-ANALYSIS.md`](README-SCREENSHOT-PHASE3-ANALYSIS.md). Noch kein Capture/Flash in diesem Schritt.
