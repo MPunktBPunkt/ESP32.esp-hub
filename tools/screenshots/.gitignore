@@ -1,0 +1,12 @@
+node_modules/
+package-lock.json
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+*.tmp.png
+*.trace.zip
+*.har
+*.webm
+.auth/
+cookies.json

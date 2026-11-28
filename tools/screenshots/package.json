@@ -1,0 +1,16 @@
+{
+  "name": "esphub-screenshot-capture",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Minimal Playwright capture for real ESP-Hub family WebUIs (Phase 3)",
+  "type": "module",
+  "bin": {
+    "esphub-capture": "./capture.mjs"
+  },
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}

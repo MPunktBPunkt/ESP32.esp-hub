@@ -190,3 +190,5 @@ Bei unklarer Geräte-ID weiterhin: **STOP und REVIEW**.
 | Flash in this phase | **none** |
 
 **Entscheidung für Fortsetzung:** Analyse **SUCCESS** → Pilot-Capture darf starten; Familien-Rollout erst nach stabilem Pilot (SUCCESS/PARTIAL/BLOCKED laut Auftrag).
+
+**Phase 3C–F:** Ergebnis in [`README-SCREENSHOT-PHASE3CF-RESULT.md`](README-SCREENSHOT-PHASE3CF-RESULT.md) — Playwright-Capture gegen Hub `:8093`, bt-analyzer Lab `:8081` und Device `.88` erfolgreich; webradio **BLOCKED** (kein Live-Gerät).
