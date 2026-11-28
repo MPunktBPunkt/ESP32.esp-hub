@@ -85,3 +85,68 @@ Docs: `esp-hub-base/SYNC.md`, ROLLOUT_DERIVED header/sync-regel updated.
 - wireguard WiFi/WebUi/AppCore.h forks (lab join-extra / hotspot)
 - Classic HardwareInfo (still 1.10.5; needs review before minFreeHeap)
 - Analyzer UNKNOWNs (Schritt 2)
+
+---
+
+## HubClient + pack_ui (Schritt 4) — DONE
+
+### HubClient — Entscheidung: **Option A** (keine API-Konsolidierung)
+
+Gemeinsame Struktur, bewusst getrennte Familien:
+
+```
+HubClient
+├── H1 IDENTICAL (base API)     esp-hub-base ≡ wireguard ≡ bt-analyzer ≡ usb-analyzer
+│                               sha cpp 01910b9e… / h 0f39e108…
+├── H2 FAMILY_VARIANT (PIO)     rfmonitor | heartrate↔ftmsprobe | ergo | pidrive
+└── H3 INTENTIONAL_FORK         hu-probe (domain-specific; not migrated)
+```
+
+| Consumer | API family | relation | classification |
+|----------|------------|----------|----------------|
+| esp-hub-base | base `configure`/`sendHeartbeat`/`buildHeartbeatJson` | SoT H1 | IDENTICAL |
+| wireguard / bt / usb | same as base | = H1 | IDENTICAL |
+| rfmonitor | PIO `begin`/`loop`/`setPayloadBuilder`/`performOta` | own | FAMILY_VARIANT |
+| heartrate | PIO + `postJson` | own | FAMILY_VARIANT |
+| ftmsprobe | PIO + `postJson` + public `otaPending()` | cpp≡heartrate (LF); header ≠ | FAMILY_VARIANT |
+| ergo | PIO + `postJson` + `setOtaAllowed` | own | FAMILY_VARIANT |
+| pidrive | PIO (no `postJson`) | own | FAMILY_VARIANT |
+| hu-probe | larger domain API | out-of-tree | INTENTIONAL_FORK |
+
+**heartrate ↔ ftmsprobe:** `.cpp` identical after CRLF→LF on ftmsprobe (ACCIDENTAL_DRIFT, fixed). Header differs: comment text (`session-export` vs `scan-report`) + ftmsprobe exposes `otaPending()`; getter unused outside HubClient → not proven accidental → left as FAMILY_VARIANT (no merge).
+
+**SoT:** no shared HubClient mega-library. H1 remains `esp-hub-base`. H2 stays documented family variants. H3 untouched.
+
+**Code geändert:** nur `nodes/esp32.ftmsprobe/src/core/HubClient.cpp` (CRLF→LF).
+
+### pack_ui — Canonical core + thin wrappers
+
+```
+ESP32.esp-hub/tools/pack_ui_core.py     ← algorithm SoT (gzip mtime=0, PROGMEM emit)
+ESP32.esp-hub/tools/pack_ui_check.py    ← CORE_MATCH / CORE_DRIFT / PROJECT_CONFIG
+project/tools/pack_ui.py                ← ROOT / OUT / PAGES only
+project/tools/pio_pack_ui.py            ← unchanged; still calls local pack_ui.py
+UiPagesGz*.h                            ← GENERATED artefact (not SoT; not synced)
+```
+
+Wrappers migrated (13): esp-hub-base, wireguard, ergo, rfmonitor, heartrate, ftmsprobe, MeterMaster, network, io-control, webradio, communicator, bt-analyzer, usb-analyzer.
+
+`ESPHUB_HUB_ROOT` optional; sibling `…/ESP32.esp-hub` or `…/esphub/ESP32.esp-hub` resolved automatically.
+
+**Nicht** committed: regenerated `UiPagesGz*.h` from smoke/build runs (would only flip gzip mtime; intentional full regen is a separate step).
+
+### Validierung
+
+| Check | Result |
+|-------|--------|
+| `pack_ui_check.py --strict` | CORE_MATCH=13 |
+| Generator smoke (all wrappers) | rc=0; headers restored afterward |
+| `bt-analyzer` / `usb-analyzer` hub_base check | CLEAN |
+| `pio run -e probe` (ftmsprobe) | SUCCESS |
+| `pio run` (heartrate, ergo) | SUCCESS (headers restored after) |
+
+### Bewusst offen
+
+- HubClient H2: no canonical PIO core (variants differ in OTA/postJson/setOtaAllowed)
+- hu-probe HubClient: INTENTIONAL_FORK
+- UiPagesGz* still wall-clock-mtime blobs in git until one intentional regen with mtime=0
