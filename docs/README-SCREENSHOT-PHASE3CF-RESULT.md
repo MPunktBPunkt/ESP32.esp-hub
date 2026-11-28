@@ -94,7 +94,7 @@ Kein Flash/OTA ohne Freigabe eines konkreten Testziels.
 | Overall | **SUCCESS** (für Host/Live-Piloten) |
 |---------|-------------------------------------|
 | Pipeline | Kleine Playwright-CLI ist **sinnvoll und zuverlässig** für bereits laufende WebUIs |
-| Next | Phase 3G–I: definierte Zustände + optional README-Integration für Hub + bt-analyzer; webradio erst mit eindeutigem Gerät |
+| Next | Phase 3G–M: siehe [`README-SCREENSHOT-PHASE3GM-RESULT.md`](README-SCREENSHOT-PHASE3GM-RESULT.md) |
 
 ### Capture-Manifest (ohne Secrets)
 

@@ -722,6 +722,67 @@ def audit_repo(
     else:
         result.add(Finding("web_ui", "N/A", "No Web UI expected"))
 
+    # Screenshot policy (Phase 3M) — never FAIL solely for absence.
+    # DESIGN: screenshots where useful; verify referenced assets; recommend for UI-centric.
+    shot_exp = entry.get("screenshot_expectation", "optional")
+    # Images referenced under docs/screenshots/ (or ergometer/screenshots)
+    shot_refs = []
+    for kind, url in extract_links(text):
+        if kind != "image":
+            continue
+        path_part = url.split("#", 1)[0].split("?", 1)[0]
+        if re.search(r"(?i)screenshots?/", path_part):
+            shot_refs.append(path_part)
+    missing_shots = []
+    for rel in shot_refs:
+        target = (repo_path / rel).resolve()
+        if not target.is_file():
+            missing_shots.append(rel)
+    if missing_shots:
+        result.add(
+            Finding(
+                "screenshots",
+                "FAIL",
+                "README references missing screenshot asset(s)",
+                evidence="; ".join(missing_shots),
+            )
+        )
+    elif shot_refs:
+        result.add(
+            Finding(
+                "screenshots",
+                "PASS",
+                f"Referenced screenshot asset(s) present ({len(shot_refs)})",
+                evidence="; ".join(shot_refs),
+            )
+        )
+    elif shot_exp == "blocked":
+        result.add(
+            Finding(
+                "screenshots",
+                "N/A",
+                "Screenshot capture blocked (no deterministic live target) — not required",
+            )
+        )
+    elif shot_exp == "not_useful":
+        result.add(Finding("screenshots", "N/A", "Screenshot not useful for this project class"))
+    elif shot_exp == "recommended" and entry.get("has_web_ui"):
+        result.add(
+            Finding(
+                "screenshots",
+                "WARN",
+                "WebUI project: screenshot recommended (DESIGN) but README embeds none yet",
+            )
+        )
+    else:
+        result.add(
+            Finding(
+                "screenshots",
+                "N/A",
+                f"No screenshot embed (expectation={shot_exp})",
+            )
+        )
+
     result.finalize()
     return result
 
@@ -735,6 +796,7 @@ def aggregate(results: list[RepoResult]) -> dict[str, Counter]:
         "technology_audit": Counter(),
         "version": Counter(),
         "secrets": Counter(),
+        "screenshots": Counter(),
         "overall": Counter(),
     }
     struct_checks = {
@@ -766,6 +828,8 @@ def aggregate(results: list[RepoResult]) -> dict[str, Counter]:
                 buckets["version"][st] += 1
             if c.check == "secrets":
                 buckets["secrets"][st] += 1
+            if c.check == "screenshots":
+                buckets["screenshots"][st] += 1
     return buckets
 
 
@@ -916,6 +980,17 @@ def phase2_result_block(results: list[RepoResult]) -> str:
     ta_p, ta_w, ta_f = repo_bucket({"technology_audit"})
     vp, vw, vf = repo_bucket({"version", "version_badge", "version_consistency"})
     secp, secw, _ = repo_bucket({"secrets"})
+    shot_p = shot_w = shot_f = shot_na = 0
+    for r in results:
+        sts = {c.status for c in r.checks if c.check == "screenshots"}
+        if "FAIL" in sts:
+            shot_f += 1
+        elif "WARN" in sts:
+            shot_w += 1
+        elif "PASS" in sts:
+            shot_p += 1
+        else:
+            shot_na += 1
 
     lines = [
         "PHASE 2 RESULT",
@@ -937,6 +1012,12 @@ def phase2_result_block(results: list[RepoResult]) -> str:
         f"  PASS: {ap}",
         f"  WARN: {aw}",
         f"  FAIL: {af}",
+        "",
+        "Screenshots:",
+        f"  PASS: {shot_p}",
+        f"  WARN: {shot_w}",
+        f"  FAIL: {shot_f}",
+        f"  N/A: {shot_na}",
         "",
         "License:",
         f"  PASS: {lic_pass}",

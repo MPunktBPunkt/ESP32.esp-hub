@@ -1,0 +1,29 @@
+{
+  "project": "esp32.bt-analyzer",
+  "repoRoot": "projects:bt-analyzer",
+  "source": "lab host + on-device ESP",
+  "viewport": { "width": 1440, "height": 900 },
+  "shots": [
+    {
+      "name": "lab-dashboard",
+      "default": true,
+      "url": "http://192.168.178.187:8081/",
+      "output": "docs/screenshots/lab-dashboard.png",
+      "readySelector": "#panel-overview",
+      "readyStrategy": "load+selector",
+      "waitMs": 1500,
+      "purpose": "Debian lab controller overview",
+      "source": "lab host :8081"
+    },
+    {
+      "name": "device-dashboard",
+      "url": "http://192.168.178.88/",
+      "output": "docs/screenshots/device-dashboard.png",
+      "readySelector": "body",
+      "readyStrategy": "load+selector",
+      "waitMs": 1200,
+      "purpose": "On-device Analyzer tab",
+      "source": "ESP32-S3 .88 fw 0.3.21"
+    }
+  ]
+}

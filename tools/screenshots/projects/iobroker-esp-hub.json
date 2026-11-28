@@ -1,0 +1,19 @@
+{
+  "project": "iobroker.esp-hub",
+  "repoRoot": "family:iobroker.esp-hub",
+  "source": "host adapter WebUI",
+  "viewport": { "width": 1440, "height": 900 },
+  "shots": [
+    {
+      "name": "dashboard",
+      "default": true,
+      "url": "http://192.168.178.113:8093/",
+      "output": "docs/screenshots/dashboard.png",
+      "readySelector": "#device-grid",
+      "readyStrategy": "load+selector",
+      "waitMs": 1200,
+      "purpose": "Geräte dashboard (fleet overview)",
+      "source": "host adapter :8093"
+    }
+  ]
+}

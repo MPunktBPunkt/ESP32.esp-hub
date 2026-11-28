@@ -13,7 +13,10 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": ["family_entry_readme"]
+      "special_cases": [
+        "family_entry_readme"
+      ],
+      "screenshot_expectation": "optional"
     },
     {
       "id": "iobroker.esp-hub",
@@ -25,7 +28,8 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": []
+      "special_cases": [],
+      "screenshot_expectation": "recommended"
     },
     {
       "id": "esp32.wireguard",
@@ -37,7 +41,8 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": []
+      "special_cases": [],
+      "screenshot_expectation": "optional"
     },
     {
       "id": "esp32.network",
@@ -49,7 +54,8 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": []
+      "special_cases": [],
+      "screenshot_expectation": "optional"
     },
     {
       "id": "esp32.io-control",
@@ -61,7 +67,8 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": []
+      "special_cases": [],
+      "screenshot_expectation": "recommended"
     },
     {
       "id": "esp32.communicator",
@@ -73,7 +80,8 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": []
+      "special_cases": [],
+      "screenshot_expectation": "optional"
     },
     {
       "id": "esp32.webradio",
@@ -85,7 +93,8 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": []
+      "special_cases": [],
+      "screenshot_expectation": "blocked"
     },
     {
       "id": "esp32.rfmonitor",
@@ -97,7 +106,10 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": ["hard_boundaries"]
+      "special_cases": [
+        "hard_boundaries"
+      ],
+      "screenshot_expectation": "recommended"
     },
     {
       "id": "esp32.heartrate",
@@ -109,7 +121,11 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": ["hard_boundaries", "de_license_heading"]
+      "special_cases": [
+        "hard_boundaries",
+        "de_license_heading"
+      ],
+      "screenshot_expectation": "optional"
     },
     {
       "id": "esp32.ftmsprobe",
@@ -121,7 +137,10 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": ["missing_license_file"]
+      "special_cases": [
+        "missing_license_file"
+      ],
+      "screenshot_expectation": "optional"
     },
     {
       "id": "esp32.MeterMaster",
@@ -133,7 +152,10 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": ["mit_license"]
+      "special_cases": [
+        "mit_license"
+      ],
+      "screenshot_expectation": "recommended"
     },
     {
       "id": "hu-probe",
@@ -145,7 +167,12 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": ["missing_license_file", "hard_boundaries", "lab_validation"]
+      "special_cases": [
+        "missing_license_file",
+        "hard_boundaries",
+        "lab_validation"
+      ],
+      "screenshot_expectation": "optional"
     },
     {
       "id": "esp32.bt-analyzer",
@@ -157,7 +184,12 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": ["mit_license", "hard_boundaries", "lab_validation"]
+      "special_cases": [
+        "mit_license",
+        "hard_boundaries",
+        "lab_validation"
+      ],
+      "screenshot_expectation": "recommended"
     },
     {
       "id": "esp32.usb-analyzer",
@@ -169,7 +201,12 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": ["mit_license", "hard_boundaries", "lab_validation"]
+      "special_cases": [
+        "mit_license",
+        "hard_boundaries",
+        "lab_validation"
+      ],
+      "screenshot_expectation": "recommended"
     },
     {
       "id": "esp32.bt-gateway",
@@ -181,7 +218,10 @@
       "has_web_ui": false,
       "expects_donate": true,
       "expects_version_badge": false,
-      "special_cases": ["planning_no_firmware"]
+      "special_cases": [
+        "planning_no_firmware"
+      ],
+      "screenshot_expectation": "not_useful"
     },
     {
       "id": "esp32.pidrive",
@@ -193,7 +233,8 @@
       "has_web_ui": false,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": []
+      "special_cases": [],
+      "screenshot_expectation": "not_useful"
     },
     {
       "id": "esp32.ergo",
@@ -205,7 +246,11 @@
       "has_web_ui": true,
       "expects_donate": true,
       "expects_version_badge": true,
-      "special_cases": ["de_license_heading", "hard_boundaries"]
+      "special_cases": [
+        "de_license_heading",
+        "hard_boundaries"
+      ],
+      "screenshot_expectation": "recommended"
     }
   ]
 }

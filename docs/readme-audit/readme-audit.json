@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T09:43:37Z",
+  "generated_at": "2026-11-28T11:57:10Z",
   "design_doc": "README-DESIGN.md",
   "family_donate_url": "https://www.paypal.com/donate/?business=martin%40bchmnn.de&currency_code=EUR",
   "workspace": {
@@ -120,6 +120,12 @@
           "status": "PASS",
           "message": "Web UI mentioned",
           "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "N/A",
+          "message": "No screenshot embed (expectation=optional)",
+          "evidence": ""
         }
       ],
       "warnings": [],
@@ -228,7 +234,7 @@
         {
           "check": "assets",
           "status": "PASS",
-          "message": "Local README targets OK (7 checked)",
+          "message": "Local README targets OK (8 checked)",
           "evidence": ""
         },
         {
@@ -242,6 +248,12 @@
           "status": "PASS",
           "message": "Web UI mentioned",
           "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "PASS",
+          "message": "Referenced screenshot asset(s) present (1)",
+          "evidence": "docs/screenshots/dashboard.png"
         }
       ],
       "warnings": [
@@ -365,6 +377,12 @@
           "status": "PASS",
           "message": "Web UI mentioned",
           "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "N/A",
+          "message": "No screenshot embed (expectation=optional)",
+          "evidence": ""
         }
       ],
       "warnings": [
@@ -487,6 +505,12 @@
           "status": "PASS",
           "message": "Web UI mentioned",
           "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "N/A",
+          "message": "No screenshot embed (expectation=optional)",
+          "evidence": ""
         }
       ],
       "warnings": [],
@@ -607,12 +631,20 @@
           "status": "PASS",
           "message": "Web UI mentioned",
           "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "WARN",
+          "message": "WebUI project: screenshot recommended (DESIGN) but README embeds none yet",
+          "evidence": ""
         }
       ],
-      "warnings": [],
+      "warnings": [
+        "screenshots: WebUI project: screenshot recommended (DESIGN) but README embeds none yet"
+      ],
       "errors": [],
       "special_cases": [],
-      "overall": "PASS"
+      "overall": "PASS WITH REVIEW"
     },
     {
       "repository": "esp32.communicator",
@@ -726,6 +758,12 @@
           "check": "web_ui",
           "status": "PASS",
           "message": "Web UI mentioned",
+          "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "N/A",
+          "message": "No screenshot embed (expectation=optional)",
           "evidence": ""
         }
       ],
@@ -846,6 +884,12 @@
           "check": "web_ui",
           "status": "PASS",
           "message": "Web UI mentioned",
+          "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "N/A",
+          "message": "Screenshot capture blocked (no deterministic live target) — not required",
           "evidence": ""
         }
       ],
@@ -973,14 +1017,22 @@
           "status": "PASS",
           "message": "Web UI mentioned",
           "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "WARN",
+          "message": "WebUI project: screenshot recommended (DESIGN) but README embeds none yet",
+          "evidence": ""
         }
       ],
-      "warnings": [],
+      "warnings": [
+        "screenshots: WebUI project: screenshot recommended (DESIGN) but README embeds none yet"
+      ],
       "errors": [],
       "special_cases": [
         "hard_boundaries"
       ],
-      "overall": "PASS"
+      "overall": "PASS WITH REVIEW"
     },
     {
       "repository": "esp32.heartrate",
@@ -1101,6 +1153,12 @@
           "status": "PASS",
           "message": "Web UI mentioned",
           "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "N/A",
+          "message": "No screenshot embed (expectation=optional)",
+          "evidence": ""
         }
       ],
       "warnings": [],
@@ -1217,6 +1275,12 @@
           "check": "web_ui",
           "status": "PASS",
           "message": "Web UI mentioned",
+          "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "N/A",
+          "message": "No screenshot embed (expectation=optional)",
           "evidence": ""
         }
       ],
@@ -1343,14 +1407,22 @@
           "status": "PASS",
           "message": "Web UI mentioned",
           "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "WARN",
+          "message": "WebUI project: screenshot recommended (DESIGN) but README embeds none yet",
+          "evidence": ""
         }
       ],
-      "warnings": [],
+      "warnings": [
+        "screenshots: WebUI project: screenshot recommended (DESIGN) but README embeds none yet"
+      ],
       "errors": [],
       "special_cases": [
         "mit_license"
       ],
-      "overall": "PASS"
+      "overall": "PASS WITH REVIEW"
     },
     {
       "repository": "hu-probe",
@@ -1433,7 +1505,7 @@
         {
           "check": "version_consistency",
           "status": "PASS",
-          "message": "Badge aligns with code version(s) ['0.2.31', '0.3.41', '0.3.42']",
+          "message": "Badge aligns with code version(s) ['0.2.31', '0.3.41', '0.3.46']",
           "evidence": ""
         },
         {
@@ -1464,6 +1536,12 @@
           "check": "web_ui",
           "status": "PASS",
           "message": "Web UI mentioned",
+          "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "N/A",
+          "message": "No screenshot embed (expectation=optional)",
           "evidence": ""
         }
       ],
@@ -1580,7 +1658,7 @@
         {
           "check": "assets",
           "status": "PASS",
-          "message": "Local README targets OK (25 checked)",
+          "message": "Local README targets OK (27 checked)",
           "evidence": ""
         },
         {
@@ -1600,6 +1678,12 @@
           "status": "PASS",
           "message": "Web UI mentioned",
           "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "PASS",
+          "message": "Referenced screenshot asset(s) present (2)",
+          "evidence": "docs/screenshots/lab-dashboard.png; docs/screenshots/device-dashboard.png"
         }
       ],
       "warnings": [
@@ -1732,10 +1816,17 @@
           "status": "PASS",
           "message": "Web UI mentioned",
           "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "WARN",
+          "message": "WebUI project: screenshot recommended (DESIGN) but README embeds none yet",
+          "evidence": ""
         }
       ],
       "warnings": [
-        "overview: Overview/Überblick heading not found (recommended)"
+        "overview: Overview/Überblick heading not found (recommended)",
+        "screenshots: WebUI project: screenshot recommended (DESIGN) but README embeds none yet"
       ],
       "errors": [],
       "special_cases": [
@@ -1851,6 +1942,12 @@
           "check": "web_ui",
           "status": "N/A",
           "message": "No Web UI expected",
+          "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "N/A",
+          "message": "Screenshot not useful for this project class",
           "evidence": ""
         }
       ],
@@ -1976,6 +2073,12 @@
           "check": "web_ui",
           "status": "N/A",
           "message": "No Web UI expected",
+          "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "N/A",
+          "message": "Screenshot not useful for this project class",
           "evidence": ""
         }
       ],
@@ -2108,6 +2211,12 @@
           "status": "PASS",
           "message": "Web UI mentioned",
           "evidence": ""
+        },
+        {
+          "check": "screenshots",
+          "status": "PASS",
+          "message": "Referenced screenshot asset(s) present (2)",
+          "evidence": "docs/ergometer/screenshots/ride.png; docs/ergometer/screenshots/kennflaeche.png"
         }
       ],
       "warnings": [],
