@@ -1,0 +1,2124 @@
+{
+  "generated_at": "2026-11-28T09:43:37Z",
+  "design_doc": "README-DESIGN.md",
+  "family_donate_url": "https://www.paypal.com/donate/?business=martin%40bchmnn.de&currency_code=EUR",
+  "workspace": {
+    "esphub": "/home/martin/projects/esphub",
+    "projects": "/home/martin/projects"
+  },
+  "repositories": [
+    {
+      "repository": "ESP32.esp-hub",
+      "class": "PLATFORM",
+      "path": "/home/martin/projects/esphub/ESP32.esp-hub",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: ESP32.esp-hub — Basis-Firmware & Projektübersicht",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: PLATFORM",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "PASS",
+          "message": "Overview/Überblick present",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (GPL-3.0)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-esp-hub",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 1.12.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['1.12.0']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "N/A",
+          "message": "No workflows / no build badge",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (12 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "special_cases": [
+        "family_entry_readme"
+      ],
+      "overall": "PASS"
+    },
+    {
+      "repository": "iobroker.esp-hub",
+      "class": "PLATFORM",
+      "path": "/home/martin/projects/esphub/iobroker.esp-hub",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: iobroker.esp-hub",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: PLATFORM",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "WARN",
+          "message": "Overview/Überblick heading not found (recommended)",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (GPL-3.0)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug iobroker-esp-hub",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 0.5.15",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['0.5.15']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "WARN",
+          "message": "Workflows exist but no Build badge (optional)",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (7 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [
+        "overview: Overview/Überblick heading not found (recommended)",
+        "build_badge: Workflows exist but no Build badge (optional)"
+      ],
+      "errors": [],
+      "special_cases": [],
+      "overall": "PASS WITH REVIEW"
+    },
+    {
+      "repository": "esp32.wireguard",
+      "class": "PLATFORM",
+      "path": "/home/martin/projects/esphub/esp32.wireguard",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.wireguard",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: PLATFORM",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "WARN",
+          "message": "Overview/Überblick heading not found (recommended)",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (GPL-3.0)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-wireguard",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 0.4.9",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['0.3.0', '0.4.9']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "N/A",
+          "message": "No workflows / no build badge",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (2 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [
+        "overview: Overview/Überblick heading not found (recommended)"
+      ],
+      "errors": [],
+      "special_cases": [],
+      "overall": "PASS WITH REVIEW"
+    },
+    {
+      "repository": "esp32.network",
+      "class": "HUB-NODE",
+      "path": "/home/martin/projects/esphub/nodes/esp32.network",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.network",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: HUB NODE",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "PASS",
+          "message": "Overview/Überblick present",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (GPL-3.0)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-network",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 1.7.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['1.7.0']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "N/A",
+          "message": "No workflows / no build badge",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (1 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "special_cases": [],
+      "overall": "PASS"
+    },
+    {
+      "repository": "esp32.io-control",
+      "class": "HUB-NODE",
+      "path": "/home/martin/projects/esphub/nodes/esp32.io-control",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.io-control",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: HUB NODE",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "PASS",
+          "message": "Overview/Überblick present",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (GPL-3.0)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-io-control",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 1.7.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['1.7.0']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "N/A",
+          "message": "No workflows / no build badge",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (1 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "special_cases": [],
+      "overall": "PASS"
+    },
+    {
+      "repository": "esp32.communicator",
+      "class": "HUB-NODE",
+      "path": "/home/martin/projects/esphub/nodes/esp32.communicator",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.communicator",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: HUB NODE",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "PASS",
+          "message": "Overview/Überblick present",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (GPL-3.0)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-communicator",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 1.9.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['1.9.0']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "N/A",
+          "message": "No workflows / no build badge",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (1 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "special_cases": [],
+      "overall": "PASS"
+    },
+    {
+      "repository": "esp32.webradio",
+      "class": "HUB-NODE",
+      "path": "/home/martin/projects/esphub/nodes/esp32.webradio",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.webradio",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: HUB NODE",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "PASS",
+          "message": "Overview/Überblick present",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (GPL-3.0)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-webradio",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 2.5.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['2.5.0']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "N/A",
+          "message": "No workflows / no build badge",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (1 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "special_cases": [],
+      "overall": "PASS"
+    },
+    {
+      "repository": "esp32.rfmonitor",
+      "class": "HUB-NODE",
+      "path": "/home/martin/projects/esphub/nodes/esp32.rfmonitor",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.rfmonitor",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: HUB NODE",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "PASS",
+          "message": "Overview/Überblick present",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (GPL-3.0)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-rfmonitor",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 1.10.5",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['1.10.5']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "PASS",
+          "message": "Build badge matches existing workflows",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (12 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "validation",
+          "status": "PASS",
+          "message": "Boundary / validation language present",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "special_cases": [
+        "hard_boundaries"
+      ],
+      "overall": "PASS"
+    },
+    {
+      "repository": "esp32.heartrate",
+      "class": "HUB-NODE",
+      "path": "/home/martin/projects/esphub/nodes/esp32.heartrate",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.heartrate",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: HUB NODE",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "PASS",
+          "message": "Overview/Überblick present",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (GPL-3.0)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-heartrate",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 0.3.3",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['0.3.3']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "PASS",
+          "message": "Build badge matches existing workflows",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (4 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "validation",
+          "status": "PASS",
+          "message": "Boundary / validation language present",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "special_cases": [
+        "hard_boundaries",
+        "de_license_heading"
+      ],
+      "overall": "PASS"
+    },
+    {
+      "repository": "esp32.ftmsprobe",
+      "class": "HUB-NODE",
+      "path": "/home/martin/projects/esphub/nodes/esp32.ftmsprobe",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.ftmsprobe",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: HUB NODE",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "WARN",
+          "message": "Overview/Überblick heading not found (recommended)",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "REVIEW",
+          "message": "MISSING LICENSE — known special case; do not invent GPL/MIT",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-ftmsprobe",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 0.1.5",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['0.1.5']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "N/A",
+          "message": "No workflows / no build badge",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (5 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [
+        "overview: Overview/Überblick heading not found (recommended)",
+        "license_file: MISSING LICENSE — known special case; do not invent GPL/MIT"
+      ],
+      "errors": [],
+      "special_cases": [
+        "missing_license_file"
+      ],
+      "overall": "PASS WITH REVIEW"
+    },
+    {
+      "repository": "esp32.MeterMaster",
+      "class": "HUB-NODE",
+      "path": "/home/martin/projects/esphub/nodes/esp32.MeterMaster",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.MeterMaster",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: HUB NODE",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "PASS",
+          "message": "Overview/Überblick present",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (MIT)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-metermaster",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 0.5.0",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['0.5.0']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "N/A",
+          "message": "No workflows / no build badge",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (5 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "special_cases": [
+        "mit_license"
+      ],
+      "overall": "PASS"
+    },
+    {
+      "repository": "hu-probe",
+      "class": "LAB",
+      "path": "/home/martin/projects/hu-probe",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: hu-probe",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "WARN",
+          "message": "No bold one-liner or blockquote near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: LAB / VEHICLE",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "WARN",
+          "message": "Overview/Überblick heading not found (recommended)",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "REVIEW",
+          "message": "MISSING LICENSE — known special case; do not invent GPL/MIT",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug hu-probe",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 0.3.41",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['0.2.31', '0.3.41', '0.3.42']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "WARN",
+          "message": "Workflows exist but no Build badge (optional)",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (15 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "validation",
+          "status": "PASS",
+          "message": "Boundary / validation language present",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [
+        "description: No bold one-liner or blockquote near header",
+        "overview: Overview/Überblick heading not found (recommended)",
+        "license_file: MISSING LICENSE — known special case; do not invent GPL/MIT",
+        "build_badge: Workflows exist but no Build badge (optional)"
+      ],
+      "errors": [],
+      "special_cases": [
+        "missing_license_file",
+        "hard_boundaries",
+        "lab_validation"
+      ],
+      "overall": "PASS WITH REVIEW"
+    },
+    {
+      "repository": "esp32.bt-analyzer",
+      "class": "ANALYZER",
+      "path": "/home/martin/projects/bt-analyzer",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.bt-analyzer",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: ANALYZER",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "WARN",
+          "message": "Overview/Überblick heading not found (recommended)",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (MIT)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-bt-analyzer",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 0.3.20",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['0.3.2', '0.3.20', '0.3.20-classic-scaffold', '0.3.21']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "N/A",
+          "message": "No workflows / no build badge",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (25 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "validation",
+          "status": "PASS",
+          "message": "Boundary / validation language present",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [
+        "overview: Overview/Überblick heading not found (recommended)"
+      ],
+      "errors": [],
+      "special_cases": [
+        "mit_license",
+        "hard_boundaries",
+        "lab_validation"
+      ],
+      "overall": "PASS WITH REVIEW"
+    },
+    {
+      "repository": "esp32.usb-analyzer",
+      "class": "ANALYZER",
+      "path": "/home/martin/projects/usb-analyzer",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.usb-analyzer",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: ANALYZER",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "WARN",
+          "message": "Overview/Überblick heading not found (recommended)",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (MIT)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-usb-analyzer",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 0.0.52",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['0.0.3', '0.0.52']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "N/A",
+          "message": "No workflows / no build badge",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (24 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "validation",
+          "status": "PASS",
+          "message": "Boundary / validation language present",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [
+        "overview: Overview/Überblick heading not found (recommended)"
+      ],
+      "errors": [],
+      "special_cases": [
+        "mit_license",
+        "hard_boundaries",
+        "lab_validation"
+      ],
+      "overall": "PASS WITH REVIEW"
+    },
+    {
+      "repository": "esp32.bt-gateway",
+      "class": "TRANSPORT",
+      "path": "/home/martin/projects/esphub/esp32.bt-gateway",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.bt-gateway",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "WARN",
+          "message": "No bold one-liner or blockquote near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: TRANSPORT",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "WARN",
+          "message": "Overview/Überblick heading not found (recommended)",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (GPL-3.0)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-bt-gateway",
+          "evidence": ""
+        },
+        {
+          "check": "version",
+          "status": "N/A",
+          "message": "Planning / no firmware version yet",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "N/A",
+          "message": "No workflows / no build badge",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (6 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "N/A",
+          "message": "No Web UI expected",
+          "evidence": ""
+        }
+      ],
+      "warnings": [
+        "description: No bold one-liner or blockquote near header",
+        "overview: Overview/Überblick heading not found (recommended)"
+      ],
+      "errors": [],
+      "special_cases": [
+        "planning_no_firmware"
+      ],
+      "overall": "PASS WITH REVIEW"
+    },
+    {
+      "repository": "esp32.pidrive",
+      "class": "TRANSPORT",
+      "path": "/home/martin/projects/esphub/esp32.pidrive",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.pidrive",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "WARN",
+          "message": "No bold one-liner or blockquote near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: TRANSPORT",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "WARN",
+          "message": "Overview/Überblick heading not found (recommended)",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (GPL-3.0)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-pidrive",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "WARN",
+          "message": "Version badge missing",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "REVIEW",
+          "message": "Code version 0.4.61-dev but no badge",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "N/A",
+          "message": "No workflows / no build badge",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (8 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "N/A",
+          "message": "No Web UI expected",
+          "evidence": ""
+        }
+      ],
+      "warnings": [
+        "description: No bold one-liner or blockquote near header",
+        "overview: Overview/Überblick heading not found (recommended)",
+        "version_badge: Version badge missing",
+        "version_consistency: Code version 0.4.61-dev but no badge"
+      ],
+      "errors": [],
+      "special_cases": [],
+      "overall": "PASS WITH REVIEW"
+    },
+    {
+      "repository": "esp32.ergo",
+      "class": "SPECIALIZED",
+      "path": "/home/martin/projects/esphub/esp32.ergo",
+      "readme": true,
+      "checks": [
+        {
+          "check": "readme",
+          "status": "PASS",
+          "message": "README.md present",
+          "evidence": ""
+        },
+        {
+          "check": "h1",
+          "status": "PASS",
+          "message": "H1: esp32.ergo",
+          "evidence": ""
+        },
+        {
+          "check": "description",
+          "status": "PASS",
+          "message": "Short description present near header",
+          "evidence": ""
+        },
+        {
+          "check": "class",
+          "status": "PASS",
+          "message": "Class line: SPECIALIZED",
+          "evidence": ""
+        },
+        {
+          "check": "license_section",
+          "status": "PASS",
+          "message": "License & Support / Lizenz & Support present",
+          "evidence": ""
+        },
+        {
+          "check": "releases",
+          "status": "PASS",
+          "message": "Releases section present",
+          "evidence": ""
+        },
+        {
+          "check": "overview",
+          "status": "PASS",
+          "message": "Overview/Überblick present",
+          "evidence": ""
+        },
+        {
+          "check": "donate_placement",
+          "status": "PASS",
+          "message": "No Donate badge in header",
+          "evidence": ""
+        },
+        {
+          "check": "donate",
+          "status": "PASS",
+          "message": "Family PayPal URL present and exact",
+          "evidence": ""
+        },
+        {
+          "check": "license_file",
+          "status": "PASS",
+          "message": "LICENSE present (GPL-3.0)",
+          "evidence": ""
+        },
+        {
+          "check": "license_consistency",
+          "status": "PASS",
+          "message": "License mention plausible vs LICENSE file",
+          "evidence": ""
+        },
+        {
+          "check": "technology_audit",
+          "status": "PASS",
+          "message": "Audit link/section present for slug esp32-ergo",
+          "evidence": ""
+        },
+        {
+          "check": "version_badge",
+          "status": "PASS",
+          "message": "Badge version 0.3.26-dev",
+          "evidence": ""
+        },
+        {
+          "check": "version_consistency",
+          "status": "PASS",
+          "message": "Badge aligns with code version(s) ['0.3.26-dev']",
+          "evidence": ""
+        },
+        {
+          "check": "build_badge",
+          "status": "PASS",
+          "message": "Build badge matches existing workflows",
+          "evidence": ""
+        },
+        {
+          "check": "assets",
+          "status": "PASS",
+          "message": "Local README targets OK (25 checked)",
+          "evidence": ""
+        },
+        {
+          "check": "validation",
+          "status": "PASS",
+          "message": "Boundary / validation language present",
+          "evidence": ""
+        },
+        {
+          "check": "secrets",
+          "status": "PASS",
+          "message": "No high-confidence secret patterns in README",
+          "evidence": ""
+        },
+        {
+          "check": "web_ui",
+          "status": "PASS",
+          "message": "Web UI mentioned",
+          "evidence": ""
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "special_cases": [
+        "de_license_heading",
+        "hard_boundaries"
+      ],
+      "overall": "PASS"
+    }
+  ],
+  "overall": "PASS WITH REVIEW",
+  "missing_paths": []
+}
