@@ -2,9 +2,13 @@
 
 ![Version](https://img.shields.io/badge/version-1.12.0-blue)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Donate](https://img.shields.io/badge/Donate-PayPal-00457C.svg?logo=paypal)](https://www.paypal.com/donate/?business=martin%40bchmnn.de&currency_code=EUR)
 
 > **Standard-Firmware für ESP32** und Einstieg in die MPunktBPunkt-ESP-Familie: WiFi, Heartbeat, OTA und Web-UI als gemeinsame Basis. Zentrale Verwaltung über [iobroker.esp-hub](https://github.com/MPunktBPunkt/iobroker.esp-hub).
+
+
+`MPunktBPunkt ESP32 · PLATFORM`
+
+README layout for the family: [`README-DESIGN.md`](README-DESIGN.md) · [`docs/README-MIGRATION-PLAN.md`](docs/README-MIGRATION-PLAN.md).
 
 ---
 
@@ -61,22 +65,58 @@ Portal-Namen der Familie (Beispiele):
 
 ## Projektfamilie (Stand)
 
-| Projekt | Version | Kurzbeschreibung | Repo |
-|---------|---------|------------------|------|
-| **ESP32.esp-hub** (diese Basis) | 1.12.0 | Heartbeat, Lifecycle, BaseModule+UiTabs, gzip Web-UI, DiagLog, Recovery | [ESP32.esp-hub](https://github.com/MPunktBPunkt/ESP32.esp-hub) |
-| **iobroker.esp-hub** | 0.5.8 | ioBroker-Adapter: Geräte, OTA, USB-Flash, Compiler, Monitor | [iobroker.esp-hub](https://github.com/MPunktBPunkt/iobroker.esp-hub) |
-| **esp32.network** | 1.6.6 | LAN-Scanner, Inventar, optional FritzBox TR-064 | [esp32.network](https://github.com/MPunktBPunkt/esp32.network) |
-| **esp32.webradio** | 2.4.0 | Internet-Radio/Podcasts im Browser, radio-browser, Favoriten | [esp32.webradio](https://github.com/MPunktBPunkt/esp32.webradio) |
-| **esp32.io-control** | 1.6.1 | GPIO/ADC/DAC/PWM, I2C/SPI, Takt, DMM, Mini-Oszi | [esp32.io-control](https://github.com/MPunktBPunkt/esp32.io-control) |
-| **esp32.communicator** | 1.8.0 | ESP-NOW Messenger, Anrufe, WebRTC-Signaling über Hub | [esp32.communicator](https://github.com/MPunktBPunkt/esp32.communicator) |
-| **esp32.MeterMaster** | 0.4.3 | OLED-Zähleranzeige für MeterMaster + optional Hub-Heartbeat | [esp32.MeterMaster](https://github.com/MPunktBPunkt/esp32.MeterMaster) |
-| **esp32.rfmonitor** | 1.1.0 | WLAN-/BLE-Beobachter, RF-Score, History, Hub-Telemetrie | [esp32.rfmonitor](https://github.com/MPunktBPunkt/esp32.rfmonitor) |
-| **esp32.heartrate** | 0.2.16 | BLE-HF-Gateway (Polar H9), Sessions, Export, Hub | [esp32.heartrate](https://github.com/MPunktBPunkt/esp32.heartrate) |
+```text
+Platform
+├── ESP32.esp-hub          (diese Basis)
+├── iobroker.esp-hub
+└── esp32.wireguard
+
+Nodes
+├── esp32.network
+├── esp32.io-control
+├── esp32.communicator
+├── esp32.webradio
+├── esp32.rfmonitor
+├── esp32.heartrate
+├── esp32.ftmsprobe
+└── esp32.MeterMaster
+
+Specialized / Lab / Transport
+├── hu-probe
+├── esp32.bt-analyzer
+├── esp32.usb-analyzer
+├── esp32.bt-gateway
+├── esp32.pidrive
+└── esp32.ergo
+```
+
+Partner (kein ESP-Firmware-Repo): [pidrive](https://github.com/MPunktBPunkt/pidrive).
+
+| Projekt | Klasse | Version | Kurzbeschreibung | Repo |
+|---------|--------|---------|------------------|------|
+| **ESP32.esp-hub** | PLATFORM | 1.12.0 | Heartbeat, Lifecycle, BaseModule+UiTabs, gzip Web-UI, DiagLog, Recovery | [ESP32.esp-hub](https://github.com/MPunktBPunkt/ESP32.esp-hub) |
+| **iobroker.esp-hub** | PLATFORM | 0.5.15 | ioBroker-Adapter: Geräte, OTA, USB-Flash, Compiler, Monitor | [iobroker.esp-hub](https://github.com/MPunktBPunkt/iobroker.esp-hub) |
+| **esp32.wireguard** | PLATFORM | 0.4.9 | Modularer WireGuard-Client auf esp-hub-base; optional, nie blockierend | [esp32.wireguard](https://github.com/MPunktBPunkt/esp32.wireguard) |
+| **esp32.network** | HUB NODE | 1.7.0 | LAN-Scanner, Inventar, optional FritzBox TR-064 | [esp32.network](https://github.com/MPunktBPunkt/esp32.network) |
+| **esp32.io-control** | HUB NODE | 1.7.0 | GPIO/ADC/DAC/PWM, I2C/SPI, Takt, DMM, Mini-Oszi | [esp32.io-control](https://github.com/MPunktBPunkt/esp32.io-control) |
+| **esp32.communicator** | HUB NODE | 1.9.0 | ESP-NOW Messenger, Anrufe, WebRTC-Signaling über Hub | [esp32.communicator](https://github.com/MPunktBPunkt/esp32.communicator) |
+| **esp32.webradio** | HUB NODE | 2.5.0 | Internet-Radio/Podcasts im Browser, radio-browser, Favoriten | [esp32.webradio](https://github.com/MPunktBPunkt/esp32.webradio) |
+| **esp32.rfmonitor** | HUB NODE | 1.10.5 | WLAN-/BLE-Beobachter, RF-Score, History, Hub-Telemetrie | [esp32.rfmonitor](https://github.com/MPunktBPunkt/esp32.rfmonitor) |
+| **esp32.heartrate** | HUB NODE | 0.3.3 | BLE-HF-Gateway (Polar H9), Sessions, Export, Hub | [esp32.heartrate](https://github.com/MPunktBPunkt/esp32.heartrate) |
+| **esp32.ftmsprobe** | HUB NODE | 0.1.5 | Fernsteuerbarer GATT/FTMS-Explorer (Ergo-Labor) | [esp32.ftmsprobe](https://github.com/MPunktBPunkt/esp32.ftmsprobe) |
+| **esp32.MeterMaster** | HUB NODE | 0.5.0 | OLED-Zähleranzeige für MeterMaster + optional Hub-Heartbeat | [esp32.MeterMaster](https://github.com/MPunktBPunkt/esp32.MeterMaster) |
+| **hu-probe** | LAB | 0.3.41 | HU USB-Gadget-Messplattform (MSC/AOA) + Collector | [hu-probe](https://github.com/MPunktBPunkt/hu-probe) |
+| **esp32.bt-analyzer** | ANALYZER | 0.3.20 | On-chip Bluetooth HCI analyzer (VHCI) + Lab-UI | [esp32.bt-analyzer](https://github.com/MPunktBPunkt/esp32.bt-analyzer) |
+| **esp32.usb-analyzer** | ANALYZER | 0.0.52 | USB Protocol Analyzer / Soft-MITM Lab (S3×2) | [esp32.usb-analyzer](https://github.com/MPunktBPunkt/esp32.usb-analyzer) |
+| **esp32.bt-gateway** | TRANSPORT | Planung | WiFi→BT Classic A2DP/AVRCP Gateway (PDAP) | [esp32.bt-gateway](https://github.com/MPunktBPunkt/esp32.bt-gateway) |
+| **esp32.pidrive** | TRANSPORT | 0.4.61-dev | USB-Medien-Gadget für PiDrive / Werksradio | [esp32.pidrive](https://github.com/MPunktBPunkt/esp32.pidrive) |
+| **esp32.ergo** | SPECIALIZED | 0.3.26-dev | Trainingsrechner / BLE-ERG für Hammer Varon XTR II | [esp32.ergo](https://github.com/MPunktBPunkt/esp32.ergo) |
 
 ### Was welches Projekt macht
 
 - **esp-hub-base** — Minimaler Node: online im Hub, OTA-fähig, Web-Status. Ideal als Vorlage.
 - **iobroker.esp-hub** — Zentrale im Browser (`http://<ioBroker-IP>:8093`): Geräteübersicht, Firmware-Ablage, Sketch kompilieren, USB flashen, Seriell-Monitor, OTA anstoßen.
+- **esp32.wireguard** — Optionaler WireGuard-Client; Secrets nur zur Laufzeit; App darf ohne VPN weiterlaufen.
 - **esp32.network** — Subnetz scannen, Geräte benennen/überwachen; optionale Anreicherung über FritzBox.
 - **esp32.webradio** — ESP hostet die UI; Streams spielen im Browser (HTML5). Lokal/Genre/Quellen über radio-browser.info; Podcasts per ESP-RSS-Proxy. Audio-Ausgabe = Browser (auch BT-Lautsprecher am Handy/PC); kein A2DP vom Chip.
 - **esp32.io-control** — Labor-/Werkstatt-IO: Pinout, Modi, Bus-Tools, PWM/CLOCK, Zähler, DMM, ADC-Scope.
@@ -84,6 +124,13 @@ Portal-Namen der Familie (Beispiele):
 - **esp32.MeterMaster** — Kleines OLED für Zählerstände (MeterMaster-Adapter); kann zusätzlich im ESP-Hub erscheinen.
 - **esp32.rfmonitor** — Fester Standort-Monitor: WLAN-/BLE-Scans, RF-Score mit Breakdown, Charts, Events, Hub-Heartbeat.
 - **esp32.heartrate** — Brustgurt/BLE-HR: Live-Charts, Session-Archiv, Continuity, JSON/CSV-Export inkl. Hub-Ablage.
+- **esp32.ftmsprobe** — BLE/FTMS-Laborsonde für Ergometer-Gatt; Vorläufer der Ergo-BLE-Schicht.
+- **hu-probe** — Fahrzeug-HU USB-Host-Verhalten messen (Golden BMW NBT Evo); Collector + Evidence.
+- **esp32.bt-analyzer** — HCI on-chip Capture/Lab (kein Dongel); Gates und Boundaries im README.
+- **esp32.usb-analyzer** — Soft-Lab USB Host/Device; transparentes MITM nicht claimed.
+- **esp32.bt-gateway** — Geplantes WiFi→A2DP/AVRCP-Gateway für PiDrive.
+- **esp32.pidrive** — ESP32-S3 MSC-Gadget mit PUMP zur PiDrive-Seite.
+- **esp32.ergo** — Eigenständiger Trainings-Node am Hammer-Ergometer.
 
 ---
 
@@ -165,10 +212,10 @@ Schema: `{name}.{version}.{family}.bin`
 
 | Datei | Board |
 |-------|-------|
-| `esp-hub-base.1.11.1.esp32.bin` | ESP32 / D1 Mini (aktuell) |
-| `esp-hub-base.1.11.1.esp32s3.bin` | ESP32-S3 N8R2 (aktuell) |
-| `esp-hub-base.1.11.0.*.bin` | vorherige Minor |
-| `esp-hub-base.1.10.5.*.bin` | vorherige Tagesversion |
+| `esp-hub-base.1.12.0.esp32.bin` | ESP32 / D1 Mini (aktuell) |
+| `esp-hub-base.1.12.0.esp32s3.bin` | ESP32-S3 N8R2 (aktuell) |
+| `esp-hub-base.1.11.1.*.bin` | vorherige Minor |
+| `esp-hub-base.1.11.0.*.bin` / `1.10.5.*.bin` | ältere Stände |
 | `esp-hub-base.1.8.0.*.bin` | Baseline-Freeze |
 
 Gleiche Namenskonvention gilt für die abgeleiteten Repos und die Ablage unter `iobroker.esp-hub/firmware/`.
@@ -236,8 +283,24 @@ Doxygen: `cd esp-hub-base && doxygen Doxyfile` → `build/docs/html/`. Kommentar
 
 ---
 
-## Lizenz
+
+## Technical Evidence
+
+Investigation, validation and evidence:
+[MPunktBPunkt/technology-audit — esp32-esp-hub](https://github.com/MPunktBPunkt/technology-audit/tree/main/projects/esp32-esp-hub).
+
+The audit holds facts, lab evidence, limits, procedures and open questions.
+
+## Releases
+
+Version history: [GitHub Releases](https://github.com/MPunktBPunkt/ESP32.esp-hub/releases).
+
+Current version: **1.12.0**
+
+## License & Support
 
 GNU General Public License v3.0 © MPunktBPunkt — siehe [LICENSE](LICENSE)
+
+If this project is useful, you can support development:
 
 [![Donate](https://img.shields.io/badge/Donate-PayPal-00457C.svg?logo=paypal)](https://www.paypal.com/donate/?business=martin%40bchmnn.de&currency_code=EUR)
