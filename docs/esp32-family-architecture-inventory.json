@@ -1,0 +1,1762 @@
+{
+  "generated_at": "2026-11-28T13:50:38Z",
+  "phase": 7,
+  "hub_baseline_commit_note": "7b5f196 at audit start",
+  "repositories": [
+    {
+      "id": "ESP32.esp-hub",
+      "path": "/home/martin/projects/esphub/ESP32.esp-hub",
+      "exists": true,
+      "mcu": [
+        "unknown"
+      ],
+      "has_platformio": false,
+      "has_ino": true,
+      "boards": [],
+      "platforms": [],
+      "frameworks": [],
+      "default_envs": null,
+      "pio_envs": [],
+      "lib_deps": [],
+      "wifi": true,
+      "wifi_ap": true,
+      "wifi_sta": true,
+      "webserver_esp32": true,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": true,
+      "status_api": true,
+      "sse": true,
+      "wireguard": true,
+      "ble": false,
+      "usb": true,
+      "recovery": true,
+      "fw_version": true,
+      "has_test": false,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    },
+    {
+      "id": "iobroker.esp-hub",
+      "path": "/home/martin/projects/esphub/iobroker.esp-hub",
+      "exists": true,
+      "mcu": [
+        "unknown"
+      ],
+      "has_platformio": false,
+      "has_ino": false,
+      "boards": [],
+      "platforms": [],
+      "frameworks": [],
+      "default_envs": null,
+      "pio_envs": [],
+      "lib_deps": [],
+      "wifi": false,
+      "wifi_ap": false,
+      "wifi_sta": false,
+      "webserver_esp32": false,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": false,
+      "status_api": true,
+      "sse": false,
+      "wireguard": true,
+      "ble": false,
+      "usb": false,
+      "recovery": false,
+      "fw_version": true,
+      "has_test": true,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    },
+    {
+      "id": "esp32.wireguard",
+      "path": "/home/martin/projects/esphub/esp32.wireguard",
+      "exists": true,
+      "mcu": [
+        "esp32s3"
+      ],
+      "has_platformio": false,
+      "has_ino": true,
+      "boards": [],
+      "platforms": [],
+      "frameworks": [],
+      "default_envs": null,
+      "pio_envs": [],
+      "lib_deps": [],
+      "wifi": true,
+      "wifi_ap": true,
+      "wifi_sta": true,
+      "webserver_esp32": true,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": true,
+      "status_api": true,
+      "sse": true,
+      "wireguard": true,
+      "ble": false,
+      "usb": false,
+      "recovery": true,
+      "fw_version": true,
+      "has_test": true,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    },
+    {
+      "id": "esp32.network",
+      "path": "/home/martin/projects/esphub/nodes/esp32.network",
+      "exists": true,
+      "mcu": [
+        "esp32s3"
+      ],
+      "has_platformio": false,
+      "has_ino": true,
+      "boards": [],
+      "platforms": [],
+      "frameworks": [],
+      "default_envs": null,
+      "pio_envs": [],
+      "lib_deps": [],
+      "wifi": true,
+      "wifi_ap": true,
+      "wifi_sta": false,
+      "webserver_esp32": true,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": true,
+      "status_api": true,
+      "sse": true,
+      "wireguard": false,
+      "ble": false,
+      "usb": false,
+      "recovery": false,
+      "fw_version": true,
+      "has_test": false,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    },
+    {
+      "id": "esp32.io-control",
+      "path": "/home/martin/projects/esphub/nodes/esp32.io-control",
+      "exists": true,
+      "mcu": [
+        "esp32s3"
+      ],
+      "has_platformio": false,
+      "has_ino": true,
+      "boards": [],
+      "platforms": [],
+      "frameworks": [],
+      "default_envs": null,
+      "pio_envs": [],
+      "lib_deps": [],
+      "wifi": true,
+      "wifi_ap": true,
+      "wifi_sta": false,
+      "webserver_esp32": true,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": true,
+      "status_api": true,
+      "sse": true,
+      "wireguard": false,
+      "ble": false,
+      "usb": false,
+      "recovery": false,
+      "fw_version": true,
+      "has_test": false,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    },
+    {
+      "id": "esp32.communicator",
+      "path": "/home/martin/projects/esphub/nodes/esp32.communicator",
+      "exists": true,
+      "mcu": [
+        "esp32s3"
+      ],
+      "has_platformio": false,
+      "has_ino": true,
+      "boards": [],
+      "platforms": [],
+      "frameworks": [],
+      "default_envs": null,
+      "pio_envs": [],
+      "lib_deps": [],
+      "wifi": true,
+      "wifi_ap": true,
+      "wifi_sta": true,
+      "webserver_esp32": true,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": true,
+      "status_api": true,
+      "sse": true,
+      "wireguard": false,
+      "ble": false,
+      "usb": false,
+      "recovery": false,
+      "fw_version": true,
+      "has_test": false,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    },
+    {
+      "id": "esp32.webradio",
+      "path": "/home/martin/projects/esphub/nodes/esp32.webradio",
+      "exists": true,
+      "mcu": [
+        "esp32c3",
+        "esp32s3"
+      ],
+      "has_platformio": false,
+      "has_ino": true,
+      "boards": [],
+      "platforms": [],
+      "frameworks": [],
+      "default_envs": null,
+      "pio_envs": [],
+      "lib_deps": [],
+      "wifi": true,
+      "wifi_ap": true,
+      "wifi_sta": false,
+      "webserver_esp32": true,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": true,
+      "status_api": true,
+      "sse": false,
+      "wireguard": false,
+      "ble": false,
+      "usb": false,
+      "recovery": false,
+      "fw_version": true,
+      "has_test": false,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    },
+    {
+      "id": "esp32.rfmonitor",
+      "path": "/home/martin/projects/esphub/nodes/esp32.rfmonitor",
+      "exists": true,
+      "mcu": [
+        "esp32s3"
+      ],
+      "has_platformio": true,
+      "has_ino": false,
+      "boards": [
+        "esp32-s3-devkitc-1",
+        "wemos_d1_mini32"
+      ],
+      "platforms": [
+        "espressif32@6.4.0",
+        "native"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "default_envs": "rfmonitor-mini",
+      "pio_envs": [
+        "native",
+        "rfmonitor-mini",
+        "rfmonitor-s3"
+      ],
+      "lib_deps": [
+        "bblanchon/ArduinoJson",
+        "h2zero/NimBLE-Arduino",
+        "tzapu/WiFiManager"
+      ],
+      "wifi": true,
+      "wifi_ap": true,
+      "wifi_sta": true,
+      "webserver_esp32": true,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": true,
+      "status_api": true,
+      "sse": true,
+      "wireguard": false,
+      "ble": true,
+      "usb": false,
+      "recovery": false,
+      "fw_version": true,
+      "has_test": true,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    },
+    {
+      "id": "esp32.heartrate",
+      "path": "/home/martin/projects/esphub/nodes/esp32.heartrate",
+      "exists": true,
+      "mcu": [
+        "esp32s3"
+      ],
+      "has_platformio": true,
+      "has_ino": false,
+      "boards": [
+        "esp32-s3-devkitc-1",
+        "wemos_d1_mini32"
+      ],
+      "platforms": [
+        "espressif32@6.4.0"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "default_envs": "heartrate",
+      "pio_envs": [
+        "heartrate",
+        "heartrate-s3"
+      ],
+      "lib_deps": [
+        "bblanchon/ArduinoJson",
+        "h2zero/NimBLE-Arduino",
+        "tzapu/WiFiManager"
+      ],
+      "wifi": true,
+      "wifi_ap": true,
+      "wifi_sta": true,
+      "webserver_esp32": true,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": true,
+      "status_api": true,
+      "sse": true,
+      "wireguard": false,
+      "ble": true,
+      "usb": false,
+      "recovery": true,
+      "fw_version": true,
+      "has_test": false,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    },
+    {
+      "id": "esp32.ftmsprobe",
+      "path": "/home/martin/projects/esphub/nodes/esp32.ftmsprobe",
+      "exists": true,
+      "mcu": [
+        "esp32s3"
+      ],
+      "has_platformio": true,
+      "has_ino": false,
+      "boards": [
+        "esp32-s3-devkitc-1",
+        "wemos_d1_mini32"
+      ],
+      "platforms": [
+        "espressif32@6.4.0"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "default_envs": "probe",
+      "pio_envs": [
+        "probe",
+        "probe-s3"
+      ],
+      "lib_deps": [
+        "bblanchon/ArduinoJson",
+        "h2zero/NimBLE-Arduino",
+        "tzapu/WiFiManager"
+      ],
+      "wifi": true,
+      "wifi_ap": true,
+      "wifi_sta": true,
+      "webserver_esp32": true,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": true,
+      "status_api": true,
+      "sse": true,
+      "wireguard": false,
+      "ble": true,
+      "usb": false,
+      "recovery": true,
+      "fw_version": true,
+      "has_test": false,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    },
+    {
+      "id": "esp32.MeterMaster",
+      "path": "/home/martin/projects/esphub/nodes/esp32.MeterMaster",
+      "exists": true,
+      "mcu": [
+        "esp32s3"
+      ],
+      "has_platformio": false,
+      "has_ino": true,
+      "boards": [],
+      "platforms": [],
+      "frameworks": [],
+      "default_envs": null,
+      "pio_envs": [],
+      "lib_deps": [],
+      "wifi": true,
+      "wifi_ap": false,
+      "wifi_sta": false,
+      "webserver_esp32": true,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": true,
+      "status_api": true,
+      "sse": false,
+      "wireguard": false,
+      "ble": false,
+      "usb": false,
+      "recovery": false,
+      "fw_version": true,
+      "has_test": false,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    },
+    {
+      "id": "hu-probe",
+      "path": "/home/martin/projects/hu-probe",
+      "exists": true,
+      "mcu": [
+        "esp32s3"
+      ],
+      "has_platformio": true,
+      "has_ino": false,
+      "boards": [
+        "esp32-s3-devkitc-1"
+      ],
+      "platforms": [
+        "espressif32@6.4.0"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "default_envs": "huprobe-s3",
+      "pio_envs": [
+        "huprobe-s3",
+        "huprobe-s3-wg"
+      ],
+      "lib_deps": [
+        "bblanchon/ArduinoJson",
+        "tzapu/WiFiManager"
+      ],
+      "wifi": true,
+      "wifi_ap": false,
+      "wifi_sta": true,
+      "webserver_esp32": false,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": false,
+      "status_api": true,
+      "sse": true,
+      "wireguard": true,
+      "ble": false,
+      "usb": true,
+      "recovery": true,
+      "fw_version": true,
+      "has_test": false,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": true,
+      "workflows": []
+    },
+    {
+      "id": "esp32.bt-analyzer",
+      "path": "/home/martin/projects/bt-analyzer",
+      "exists": true,
+      "mcu": [
+        "esp32",
+        "esp32s3"
+      ],
+      "has_platformio": true,
+      "has_ino": false,
+      "boards": [
+        "esp32-s3-devkitc-1",
+        "esp32dev"
+      ],
+      "platforms": [
+        "https://github.com/pioarduino/platform-espressif32/releases/download/54.03.21/platform-espressif32.zip"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "default_envs": "analyzer-s3",
+      "pio_envs": [
+        "analyzer-esp32",
+        "analyzer-esp32-classic-audio",
+        "analyzer-s3",
+        "analyzer-s3-wg",
+        "hci-agent-esp32"
+      ],
+      "lib_deps": [
+        "bblanchon/ArduinoJson",
+        "tanakamasayuki/EspUsbHost",
+        "tzapu/WiFiManager"
+      ],
+      "wifi": false,
+      "wifi_ap": false,
+      "wifi_sta": false,
+      "webserver_esp32": false,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": false,
+      "status_api": true,
+      "sse": true,
+      "wireguard": true,
+      "ble": true,
+      "usb": true,
+      "recovery": true,
+      "fw_version": true,
+      "has_test": false,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": true,
+      "workflows": []
+    },
+    {
+      "id": "esp32.usb-analyzer",
+      "path": "/home/martin/projects/usb-analyzer",
+      "exists": true,
+      "mcu": [
+        "esp32s3"
+      ],
+      "has_platformio": true,
+      "has_ino": false,
+      "boards": [
+        "esp32-s3-devkitc-1"
+      ],
+      "platforms": [
+        "https://github.com/pioarduino/platform-espressif32/releases/download/54.03.21/platform-espressif32.zip"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "default_envs": "analyzer-s3-host",
+      "pio_envs": [
+        "analyzer-s3-device",
+        "analyzer-s3-host"
+      ],
+      "lib_deps": [
+        "bblanchon/ArduinoJson",
+        "tanakamasayuki/EspUsbHost",
+        "tzapu/WiFiManager"
+      ],
+      "wifi": true,
+      "wifi_ap": true,
+      "wifi_sta": true,
+      "webserver_esp32": false,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": true,
+      "status_api": true,
+      "sse": true,
+      "wireguard": false,
+      "ble": false,
+      "usb": true,
+      "recovery": true,
+      "fw_version": true,
+      "has_test": false,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": true,
+      "workflows": []
+    },
+    {
+      "id": "esp32.bt-gateway",
+      "path": "/home/martin/projects/esphub/esp32.bt-gateway",
+      "exists": true,
+      "mcu": [
+        "unknown"
+      ],
+      "has_platformio": false,
+      "has_ino": false,
+      "boards": [],
+      "platforms": [],
+      "frameworks": [],
+      "default_envs": null,
+      "pio_envs": [],
+      "lib_deps": [],
+      "wifi": false,
+      "wifi_ap": false,
+      "wifi_sta": false,
+      "webserver_esp32": false,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": true,
+      "nvs_prefs": false,
+      "status_api": false,
+      "sse": false,
+      "wireguard": false,
+      "ble": false,
+      "usb": false,
+      "recovery": true,
+      "fw_version": false,
+      "has_test": false,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    },
+    {
+      "id": "esp32.pidrive",
+      "path": "/home/martin/projects/esphub/esp32.pidrive",
+      "exists": true,
+      "mcu": [
+        "esp32s3"
+      ],
+      "has_platformio": true,
+      "has_ino": false,
+      "boards": [
+        "esp32-s3-devkitc-1"
+      ],
+      "platforms": [
+        "espressif32@6.4.0"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "default_envs": "pidrive-s3",
+      "pio_envs": [
+        "pidrive-s3",
+        "pidrive-s3-l0",
+        "pidrive-s3-l0-16m",
+        "pidrive-s3-l3",
+        "pidrive-s3-mess"
+      ],
+      "lib_deps": [
+        "bblanchon/ArduinoJson",
+        "tzapu/WiFiManager"
+      ],
+      "wifi": true,
+      "wifi_ap": true,
+      "wifi_sta": true,
+      "webserver_esp32": true,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": true,
+      "status_api": true,
+      "sse": true,
+      "wireguard": false,
+      "ble": false,
+      "usb": true,
+      "recovery": true,
+      "fw_version": true,
+      "has_test": false,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    },
+    {
+      "id": "esp32.ergo",
+      "path": "/home/martin/projects/esphub/esp32.ergo",
+      "exists": true,
+      "mcu": [
+        "esp32s3"
+      ],
+      "has_platformio": true,
+      "has_ino": false,
+      "boards": [
+        "esp32-s3-devkitc-1"
+      ],
+      "platforms": [
+        "espressif32@6.4.0",
+        "native"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "default_envs": "ergo",
+      "pio_envs": [
+        "ergo",
+        "native"
+      ],
+      "lib_deps": [
+        "bblanchon/ArduinoJson",
+        "h2zero/NimBLE-Arduino",
+        "tzapu/WiFiManager"
+      ],
+      "wifi": true,
+      "wifi_ap": true,
+      "wifi_sta": true,
+      "webserver_esp32": true,
+      "webserver_async": false,
+      "ota_http": true,
+      "ota_arduino": false,
+      "nvs_prefs": true,
+      "status_api": true,
+      "sse": true,
+      "wireguard": false,
+      "ble": true,
+      "usb": false,
+      "recovery": true,
+      "fw_version": true,
+      "has_test": true,
+      "github_workflows": false,
+      "hub_client": true,
+      "partition_csv": false,
+      "workflows": []
+    }
+  ],
+  "shared_module_filenames": {
+    "ProjectConfig": [
+      "ESP32.esp-hub:esp-hub-base/ProjectConfig.h",
+      "esp32.wireguard:esp32.wireguard/ProjectConfig.h",
+      "esp32.bt-analyzer:firmware/analyzer-node/include/ProjectConfig.h",
+      "esp32.usb-analyzer:firmware/analyzer-node/include/ProjectConfig.h"
+    ],
+    "ProgressWatch": [
+      "ESP32.esp-hub:esp-hub-base/src/core/ProgressWatch.cpp",
+      "ESP32.esp-hub:esp-hub-base/src/core/ProgressWatch.h",
+      "esp32.wireguard:esp32.wireguard/src/core/ProgressWatch.cpp",
+      "esp32.wireguard:esp32.wireguard/src/core/ProgressWatch.h",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/ProgressWatch.cpp",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/ProgressWatch.h",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/ProgressWatch.cpp",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/ProgressWatch.h"
+    ],
+    "WebUi": [
+      "ESP32.esp-hub:esp-hub-base/src/core/WebUi.cpp",
+      "ESP32.esp-hub:esp-hub-base/src/core/WebUi.h",
+      "esp32.wireguard:esp32.wireguard/src/core/WebUi.cpp",
+      "esp32.wireguard:esp32.wireguard/src/core/WebUi.h",
+      "hu-probe:firmware/src/web/WebUi.cpp",
+      "hu-probe:firmware/src/web/WebUi.h",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/WebUi.cpp",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/WebUi.h",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/WebUi.cpp",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/WebUi.h"
+    ],
+    "HardwareInfo": [
+      "ESP32.esp-hub:esp-hub-base/src/core/HardwareInfo.cpp",
+      "ESP32.esp-hub:esp-hub-base/src/core/HardwareInfo.h",
+      "esp32.wireguard:esp32.wireguard/src/core/HardwareInfo.cpp",
+      "esp32.wireguard:esp32.wireguard/src/core/HardwareInfo.h",
+      "esp32.network:src/esphub/HardwareInfo.cpp",
+      "esp32.network:src/esphub/HardwareInfo.h",
+      "esp32.io-control:src/esphub/HardwareInfo.cpp",
+      "esp32.io-control:src/esphub/HardwareInfo.h",
+      "esp32.communicator:src/esphub/HardwareInfo.cpp",
+      "esp32.communicator:src/esphub/HardwareInfo.h",
+      "esp32.webradio:src/esphub/HardwareInfo.cpp",
+      "esp32.webradio:src/esphub/HardwareInfo.h",
+      "esp32.rfmonitor:src/esphub/HardwareInfo.cpp",
+      "esp32.rfmonitor:src/esphub/HardwareInfo.h",
+      "esp32.heartrate:src/esphub/HardwareInfo.cpp",
+      "esp32.heartrate:src/esphub/HardwareInfo.h",
+      "esp32.ftmsprobe:src/esphub/HardwareInfo.cpp",
+      "esp32.ftmsprobe:src/esphub/HardwareInfo.h",
+      "esp32.MeterMaster:src/esphub/HardwareInfo.cpp",
+      "esp32.MeterMaster:src/esphub/HardwareInfo.h",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/HardwareInfo.cpp",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/HardwareInfo.h",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/HardwareInfo.cpp",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/HardwareInfo.h"
+    ],
+    "WebSend": [
+      "ESP32.esp-hub:esp-hub-base/src/core/WebSend.h",
+      "esp32.wireguard:esp32.wireguard/src/core/WebSend.h"
+    ],
+    "DiagLog": [
+      "ESP32.esp-hub:esp-hub-base/src/core/DiagLog.cpp",
+      "ESP32.esp-hub:esp-hub-base/src/core/DiagLog.h",
+      "esp32.wireguard:esp32.wireguard/src/core/DiagLog.cpp",
+      "esp32.wireguard:esp32.wireguard/src/core/DiagLog.h",
+      "hu-probe:firmware/src/core/DiagLog.cpp",
+      "hu-probe:firmware/src/core/DiagLog.h",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/DiagLog.cpp",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/DiagLog.h",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/DiagLog.cpp",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/DiagLog.h",
+      "esp32.pidrive:src/core/DiagLog.cpp",
+      "esp32.pidrive:src/core/DiagLog.h"
+    ],
+    "ModuleManager": [
+      "ESP32.esp-hub:esp-hub-base/src/core/ModuleManager.h",
+      "ESP32.esp-hub:esp-hub-base/src/core/ModuleManager.cpp",
+      "esp32.wireguard:esp32.wireguard/src/core/ModuleManager.h",
+      "esp32.wireguard:esp32.wireguard/src/core/ModuleManager.cpp",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/ModuleManager.h",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/ModuleManager.cpp",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/ModuleManager.h",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/ModuleManager.cpp"
+    ],
+    "AppCore": [
+      "ESP32.esp-hub:esp-hub-base/src/core/AppCore.h",
+      "ESP32.esp-hub:esp-hub-base/src/core/AppCore.cpp",
+      "esp32.wireguard:esp32.wireguard/src/core/AppCore.h",
+      "esp32.wireguard:esp32.wireguard/src/core/AppCore.cpp",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/AppCore.h",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/AppCore.cpp"
+    ],
+    "PanicTail": [
+      "ESP32.esp-hub:esp-hub-base/src/core/PanicTail.cpp",
+      "ESP32.esp-hub:esp-hub-base/src/core/PanicTail.h",
+      "esp32.wireguard:esp32.wireguard/src/core/PanicTail.cpp",
+      "esp32.wireguard:esp32.wireguard/src/core/PanicTail.h",
+      "hu-probe:firmware/src/core/PanicTail.cpp",
+      "hu-probe:firmware/src/core/PanicTail.h",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/PanicTail.cpp",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/PanicTail.h",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/PanicTail.cpp",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/PanicTail.h",
+      "esp32.pidrive:src/core/PanicTail.cpp",
+      "esp32.pidrive:src/core/PanicTail.h"
+    ],
+    "HubClient": [
+      "ESP32.esp-hub:esp-hub-base/src/core/HubClient.h",
+      "ESP32.esp-hub:esp-hub-base/src/core/HubClient.cpp",
+      "esp32.wireguard:esp32.wireguard/src/core/HubClient.h",
+      "esp32.wireguard:esp32.wireguard/src/core/HubClient.cpp",
+      "esp32.rfmonitor:src/core/HubClient.h",
+      "esp32.rfmonitor:src/core/HubClient.cpp",
+      "esp32.heartrate:src/core/HubClient.h",
+      "esp32.heartrate:src/core/HubClient.cpp",
+      "esp32.ftmsprobe:src/core/HubClient.h",
+      "esp32.ftmsprobe:src/core/HubClient.cpp",
+      "hu-probe:firmware/src/core/HubClient.h",
+      "hu-probe:firmware/src/core/HubClient.cpp",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/HubClient.h",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/HubClient.cpp",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/HubClient.h",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/HubClient.cpp",
+      "esp32.pidrive:src/core/HubClient.h",
+      "esp32.pidrive:src/core/HubClient.cpp",
+      "esp32.ergo:src/core/HubClient.h",
+      "esp32.ergo:src/core/HubClient.cpp"
+    ],
+    "Recovery": [
+      "ESP32.esp-hub:esp-hub-base/src/core/Recovery.cpp",
+      "ESP32.esp-hub:esp-hub-base/src/core/Recovery.h",
+      "esp32.wireguard:esp32.wireguard/src/core/Recovery.cpp",
+      "esp32.wireguard:esp32.wireguard/src/core/Recovery.h",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/Recovery.cpp",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/Recovery.h",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/Recovery.cpp",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/Recovery.h"
+    ],
+    "EspHubConfig": [
+      "ESP32.esp-hub:esp-hub-base/src/core/EspHubConfig.h",
+      "esp32.wireguard:esp32.wireguard/src/core/EspHubConfig.h",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/EspHubConfig.h",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/EspHubConfig.h"
+    ],
+    "OtaService": [
+      "ESP32.esp-hub:esp-hub-base/src/core/OtaService.h",
+      "ESP32.esp-hub:esp-hub-base/src/core/OtaService.cpp",
+      "esp32.wireguard:esp32.wireguard/src/core/OtaService.h",
+      "esp32.wireguard:esp32.wireguard/src/core/OtaService.cpp",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/OtaService.h",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/OtaService.cpp",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/OtaService.h",
+      "esp32.usb-analyzer:firmware/analyzer-node/src/esphub/OtaService.cpp"
+    ],
+    "NetworkWifi": [
+      "ESP32.esp-hub:esp-hub-base/src/core/NetworkWifi.h",
+      "ESP32.esp-hub:esp-hub-base/src/core/NetworkWifi.cpp",
+      "esp32.wireguard:esp32.wireguard/src/core/NetworkWifi.h",
+      "esp32.wireguard:esp32.wireguard/src/core/NetworkWifi.cpp",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/NetworkWifi.h",
+      "esp32.bt-analyzer:firmware/analyzer-node/src/core/NetworkWifi.cpp"
+    ],
+    "BuildFlags": [
+      "esp32.rfmonitor:include/BuildFlags.h",
+      "esp32.heartrate:include/BuildFlags.h",
+      "esp32.ftmsprobe:include/BuildFlags.h",
+      "hu-probe:firmware/include/BuildFlags.h",
+      "esp32.pidrive:include/BuildFlags.h",
+      "esp32.ergo:include/BuildFlags.h"
+    ]
+  },
+  "apis_in_multiple_repos": {
+    "/api/register": [
+      "ESP32.esp-hub",
+      "esp32.MeterMaster",
+      "esp32.bt-analyzer",
+      "esp32.communicator",
+      "esp32.ergo",
+      "esp32.ftmsprobe",
+      "esp32.heartrate",
+      "esp32.io-control",
+      "esp32.network",
+      "esp32.pidrive",
+      "esp32.rfmonitor",
+      "esp32.usb-analyzer",
+      "esp32.webradio",
+      "esp32.wireguard",
+      "hu-probe",
+      "iobroker.esp-hub"
+    ],
+    "/api/status": [
+      "ESP32.esp-hub",
+      "esp32.MeterMaster",
+      "esp32.bt-analyzer",
+      "esp32.communicator",
+      "esp32.ergo",
+      "esp32.ftmsprobe",
+      "esp32.heartrate",
+      "esp32.io-control",
+      "esp32.network",
+      "esp32.pidrive",
+      "esp32.rfmonitor",
+      "esp32.usb-analyzer",
+      "esp32.webradio",
+      "esp32.wireguard",
+      "hu-probe"
+    ],
+    "/ota-upload": [
+      "ESP32.esp-hub",
+      "esp32.bt-analyzer",
+      "esp32.communicator",
+      "esp32.ergo",
+      "esp32.ftmsprobe",
+      "esp32.heartrate",
+      "esp32.io-control",
+      "esp32.network",
+      "esp32.pidrive",
+      "esp32.rfmonitor",
+      "esp32.usb-analyzer",
+      "esp32.webradio",
+      "esp32.wireguard",
+      "hu-probe"
+    ],
+    "/ota": [
+      "ESP32.esp-hub",
+      "esp32.bt-analyzer",
+      "esp32.communicator",
+      "esp32.ergo",
+      "esp32.ftmsprobe",
+      "esp32.heartrate",
+      "esp32.io-control",
+      "esp32.network",
+      "esp32.rfmonitor",
+      "esp32.usb-analyzer",
+      "esp32.webradio",
+      "esp32.wireguard"
+    ],
+    "/events": [
+      "ESP32.esp-hub",
+      "esp32.bt-analyzer",
+      "esp32.ergo",
+      "esp32.ftmsprobe",
+      "esp32.heartrate",
+      "esp32.rfmonitor",
+      "esp32.usb-analyzer",
+      "esp32.wireguard"
+    ],
+    "/api/diag/log": [
+      "ESP32.esp-hub",
+      "esp32.bt-analyzer",
+      "esp32.pidrive",
+      "esp32.usb-analyzer",
+      "esp32.wireguard",
+      "hu-probe"
+    ],
+    "/api/diag/saved": [
+      "ESP32.esp-hub",
+      "esp32.bt-analyzer",
+      "esp32.usb-analyzer",
+      "esp32.wireguard",
+      "hu-probe"
+    ],
+    "/api/events": [
+      "esp32.communicator",
+      "esp32.io-control",
+      "esp32.network",
+      "esp32.pidrive",
+      "esp32.usb-analyzer"
+    ],
+    "/api/diag/boot": [
+      "ESP32.esp-hub",
+      "esp32.bt-analyzer",
+      "esp32.usb-analyzer",
+      "esp32.wireguard"
+    ],
+    "/api/diag/recovery": [
+      "ESP32.esp-hub",
+      "esp32.bt-analyzer",
+      "esp32.usb-analyzer",
+      "esp32.wireguard"
+    ],
+    "/api/config/get": [
+      "esp32.ergo",
+      "esp32.ftmsprobe",
+      "esp32.heartrate",
+      "esp32.rfmonitor"
+    ],
+    "/api/config/save": [
+      "esp32.ergo",
+      "esp32.ftmsprobe",
+      "esp32.heartrate",
+      "esp32.rfmonitor"
+    ],
+    "/api/system/restart": [
+      "esp32.ergo",
+      "esp32.ftmsprobe",
+      "esp32.heartrate",
+      "esp32.rfmonitor"
+    ],
+    "/api/devices": [
+      "esp32.ergo",
+      "esp32.network",
+      "iobroker.esp-hub"
+    ],
+    "/api/session-export": [
+      "esp32.ergo",
+      "esp32.heartrate",
+      "iobroker.esp-hub"
+    ],
+    "/api/config": [
+      "esp32.pidrive",
+      "esp32.usb-analyzer",
+      "hu-probe"
+    ],
+    "/api/ui/tabs": [
+      "ESP32.esp-hub",
+      "esp32.wireguard"
+    ],
+    "/api/wifi/extra": [
+      "ESP32.esp-hub",
+      "esp32.wireguard"
+    ],
+    "/api/ping": [
+      "esp32.network",
+      "iobroker.esp-hub"
+    ],
+    "/api/version": [
+      "esp32.MeterMaster",
+      "iobroker.esp-hub"
+    ],
+    "/api/wg/config": [
+      "esp32.bt-analyzer",
+      "esp32.wireguard"
+    ],
+    "/api/sse": [
+      "esp32.communicator",
+      "esp32.network"
+    ],
+    "/api/settings": [
+      "esp32.MeterMaster",
+      "esp32.network"
+    ],
+    "/api/session/start": [
+      "esp32.rfmonitor",
+      "hu-probe"
+    ],
+    "/api/session/stop": [
+      "esp32.rfmonitor",
+      "hu-probe"
+    ],
+    "/api/session/export": [
+      "esp32.heartrate",
+      "esp32.rfmonitor"
+    ],
+    "/api/ble/devices": [
+      "esp32.ergo",
+      "esp32.heartrate"
+    ],
+    "/api/ble/scan/start": [
+      "esp32.ergo",
+      "esp32.heartrate"
+    ],
+    "/api/ble/scan/stop": [
+      "esp32.ergo",
+      "esp32.heartrate"
+    ],
+    "/api/ble/connect": [
+      "esp32.ergo",
+      "esp32.heartrate"
+    ],
+    "/api/ble/disconnect": [
+      "esp32.ergo",
+      "esp32.heartrate"
+    ],
+    "/api/ble/forget": [
+      "esp32.ergo",
+      "esp32.heartrate"
+    ],
+    "/api/sessions": [
+      "esp32.heartrate",
+      "hu-probe"
+    ],
+    "/api/led": [
+      "esp32.MeterMaster",
+      "esp32.usb-analyzer"
+    ],
+    "/api/restart": [
+      "esp32.MeterMaster",
+      "esp32.pidrive"
+    ],
+    "/api/connected/gadget/reboot": [
+      "esp32.usb-analyzer",
+      "hu-probe"
+    ],
+    "/api/usb/cycle": [
+      "esp32.usb-analyzer",
+      "hu-probe"
+    ],
+    "/api/v1/health": [
+      "esp32.bt-analyzer",
+      "esp32.usb-analyzer"
+    ],
+    "/api/v1/nodes": [
+      "esp32.bt-analyzer",
+      "esp32.usb-analyzer"
+    ],
+    "/api/lab/sync-marker": [
+      "esp32.bt-analyzer",
+      "esp32.usb-analyzer"
+    ],
+    "/api/metrics": [
+      "esp32.pidrive",
+      "esp32.usb-analyzer"
+    ]
+  },
+  "multi_repo_lib_deps": {
+    "tzapu/WiFiManager": {
+      "esp32.rfmonitor": "tzapu/WiFiManager@^2.0.17",
+      "esp32.heartrate": "tzapu/WiFiManager@^2.0.17",
+      "esp32.ftmsprobe": "tzapu/WiFiManager@^2.0.17",
+      "hu-probe": "tzapu/WiFiManager@^2.0.17",
+      "esp32.bt-analyzer": "tzapu/WiFiManager@^2.0.17",
+      "esp32.usb-analyzer": "tzapu/WiFiManager@^2.0.17",
+      "esp32.pidrive": "tzapu/WiFiManager@^2.0.17",
+      "esp32.ergo": "tzapu/WiFiManager@^2.0.17"
+    },
+    "bblanchon/ArduinoJson": {
+      "esp32.rfmonitor": "bblanchon/ArduinoJson@^7.2.1",
+      "esp32.heartrate": "bblanchon/ArduinoJson@^7.2.1",
+      "esp32.ftmsprobe": "bblanchon/ArduinoJson@^7.2.1",
+      "hu-probe": "bblanchon/ArduinoJson@^7.2.1",
+      "esp32.bt-analyzer": "bblanchon/ArduinoJson@^7.2.1",
+      "esp32.usb-analyzer": "bblanchon/ArduinoJson@^7.2.1",
+      "esp32.pidrive": "bblanchon/ArduinoJson@^7.2.1",
+      "esp32.ergo": "bblanchon/ArduinoJson@^7.2.1"
+    },
+    "h2zero/NimBLE-Arduino": {
+      "esp32.rfmonitor": "h2zero/NimBLE-Arduino@^1.4.3",
+      "esp32.heartrate": "h2zero/NimBLE-Arduino@^1.4.3",
+      "esp32.ftmsprobe": "h2zero/NimBLE-Arduino@^1.4.3",
+      "esp32.ergo": "h2zero/NimBLE-Arduino@^1.4.3"
+    },
+    "tanakamasayuki/EspUsbHost": {
+      "esp32.bt-analyzer": "tanakamasayuki/EspUsbHost@2.10.1",
+      "esp32.usb-analyzer": "tanakamasayuki/EspUsbHost@2.10.1"
+    }
+  },
+  "pio_meta": {
+    "ESP32.esp-hub": {
+      "pio_files": [],
+      "platforms": [],
+      "boards": [],
+      "frameworks": [],
+      "lib_deps": {},
+      "partitions": [],
+      "upload": []
+    },
+    "iobroker.esp-hub": {
+      "pio_files": [],
+      "platforms": [],
+      "boards": [],
+      "frameworks": [],
+      "lib_deps": {},
+      "partitions": [],
+      "upload": []
+    },
+    "esp32.wireguard": {
+      "pio_files": [],
+      "platforms": [],
+      "boards": [],
+      "frameworks": [],
+      "lib_deps": {},
+      "partitions": [],
+      "upload": []
+    },
+    "esp32.network": {
+      "pio_files": [],
+      "platforms": [],
+      "boards": [],
+      "frameworks": [],
+      "lib_deps": {},
+      "partitions": [],
+      "upload": []
+    },
+    "esp32.io-control": {
+      "pio_files": [],
+      "platforms": [],
+      "boards": [],
+      "frameworks": [],
+      "lib_deps": {},
+      "partitions": [],
+      "upload": []
+    },
+    "esp32.communicator": {
+      "pio_files": [],
+      "platforms": [],
+      "boards": [],
+      "frameworks": [],
+      "lib_deps": {},
+      "partitions": [],
+      "upload": []
+    },
+    "esp32.webradio": {
+      "pio_files": [],
+      "platforms": [],
+      "boards": [],
+      "frameworks": [],
+      "lib_deps": {},
+      "partitions": [],
+      "upload": []
+    },
+    "esp32.rfmonitor": {
+      "pio_files": [
+        "platformio.ini"
+      ],
+      "platforms": [
+        "espressif32@6.4.0",
+        "native"
+      ],
+      "boards": [
+        "esp32-s3-devkitc-1",
+        "wemos_d1_mini32"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "lib_deps": {
+        "tzapu/WiFiManager": "tzapu/WiFiManager@^2.0.17",
+        "bblanchon/ArduinoJson": "bblanchon/ArduinoJson@^7.2.1",
+        "h2zero/NimBLE-Arduino": "h2zero/NimBLE-Arduino@^1.4.3"
+      },
+      "partitions": [],
+      "upload": []
+    },
+    "esp32.heartrate": {
+      "pio_files": [
+        "platformio.ini"
+      ],
+      "platforms": [
+        "espressif32@6.4.0"
+      ],
+      "boards": [
+        "esp32-s3-devkitc-1",
+        "wemos_d1_mini32"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "lib_deps": {
+        "tzapu/WiFiManager": "tzapu/WiFiManager@^2.0.17",
+        "bblanchon/ArduinoJson": "bblanchon/ArduinoJson@^7.2.1",
+        "h2zero/NimBLE-Arduino": "h2zero/NimBLE-Arduino@^1.4.3"
+      },
+      "partitions": [],
+      "upload": []
+    },
+    "esp32.ftmsprobe": {
+      "pio_files": [
+        "platformio.ini"
+      ],
+      "platforms": [
+        "espressif32@6.4.0"
+      ],
+      "boards": [
+        "esp32-s3-devkitc-1",
+        "wemos_d1_mini32"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "lib_deps": {
+        "tzapu/WiFiManager": "tzapu/WiFiManager@^2.0.17",
+        "bblanchon/ArduinoJson": "bblanchon/ArduinoJson@^7.2.1",
+        "h2zero/NimBLE-Arduino": "h2zero/NimBLE-Arduino@^1.4.3"
+      },
+      "partitions": [],
+      "upload": []
+    },
+    "esp32.MeterMaster": {
+      "pio_files": [],
+      "platforms": [],
+      "boards": [],
+      "frameworks": [],
+      "lib_deps": {},
+      "partitions": [],
+      "upload": []
+    },
+    "hu-probe": {
+      "pio_files": [
+        "firmware/platformio.ini"
+      ],
+      "platforms": [
+        "espressif32@6.4.0"
+      ],
+      "boards": [
+        "esp32-s3-devkitc-1"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "lib_deps": {
+        "tzapu/WiFiManager": "tzapu/WiFiManager@^2.0.17",
+        "bblanchon/ArduinoJson": "bblanchon/ArduinoJson@^7.2.1"
+      },
+      "partitions": [
+        "firmware/partitions_huprobe_8mb.csv"
+      ],
+      "upload": []
+    },
+    "esp32.bt-analyzer": {
+      "pio_files": [
+        "firmware/analyzer-node/platformio.ini"
+      ],
+      "platforms": [
+        "https://github.com/pioarduino/platform-espressif32/releases/download/54.03.21/platform-espressif32.zip"
+      ],
+      "boards": [
+        "esp32-s3-devkitc-1",
+        "esp32dev"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "lib_deps": {
+        "tzapu/WiFiManager": "tzapu/WiFiManager@^2.0.17",
+        "bblanchon/ArduinoJson": "bblanchon/ArduinoJson@^7.2.1",
+        "tanakamasayuki/EspUsbHost": "tanakamasayuki/EspUsbHost@2.10.1"
+      },
+      "partitions": [
+        "firmware/analyzer-node/partitions_analyzer_8mb.csv",
+        "firmware/analyzer-node/partitions_analyzer_4mb.csv"
+      ],
+      "upload": []
+    },
+    "esp32.usb-analyzer": {
+      "pio_files": [
+        "firmware/analyzer-node/platformio.ini"
+      ],
+      "platforms": [
+        "https://github.com/pioarduino/platform-espressif32/releases/download/54.03.21/platform-espressif32.zip"
+      ],
+      "boards": [
+        "esp32-s3-devkitc-1"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "lib_deps": {
+        "tanakamasayuki/EspUsbHost": "tanakamasayuki/EspUsbHost@2.10.1",
+        "tzapu/WiFiManager": "tzapu/WiFiManager@^2.0.17",
+        "bblanchon/ArduinoJson": "bblanchon/ArduinoJson@^7.2.1"
+      },
+      "partitions": [
+        "firmware/analyzer-node/partitions_analyzer_8mb.csv"
+      ],
+      "upload": []
+    },
+    "esp32.bt-gateway": {
+      "pio_files": [],
+      "platforms": [],
+      "boards": [],
+      "frameworks": [],
+      "lib_deps": {},
+      "partitions": [],
+      "upload": []
+    },
+    "esp32.pidrive": {
+      "pio_files": [
+        "platformio.ini"
+      ],
+      "platforms": [
+        "espressif32@6.4.0"
+      ],
+      "boards": [
+        "esp32-s3-devkitc-1"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "lib_deps": {
+        "tzapu/WiFiManager": "tzapu/WiFiManager@^2.0.17",
+        "bblanchon/ArduinoJson": "bblanchon/ArduinoJson@^7.2.1"
+      },
+      "partitions": [],
+      "upload": []
+    },
+    "esp32.ergo": {
+      "pio_files": [
+        "platformio.ini"
+      ],
+      "platforms": [
+        "espressif32@6.4.0",
+        "native"
+      ],
+      "boards": [
+        "esp32-s3-devkitc-1"
+      ],
+      "frameworks": [
+        "arduino"
+      ],
+      "lib_deps": {
+        "tzapu/WiFiManager": "tzapu/WiFiManager@^2.0.17",
+        "bblanchon/ArduinoJson": "bblanchon/ArduinoJson@^7.2.1",
+        "h2zero/NimBLE-Arduino": "h2zero/NimBLE-Arduino@^1.4.3"
+      },
+      "partitions": [],
+      "upload": []
+    }
+  },
+  "test_info": {
+    "ESP32.esp-hub": {
+      "unit_test_dir": false,
+      "pio_test": false,
+      "pytest": false,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "tools/docs-audit.sh",
+        "esp-hub-base/tools/pack_ui.py"
+      ]
+    },
+    "iobroker.esp-hub": {
+      "unit_test_dir": true,
+      "pio_test": false,
+      "pytest": false,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": []
+    },
+    "esp32.wireguard": {
+      "unit_test_dir": true,
+      "pio_test": false,
+      "pytest": false,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "esp32.wireguard/tools/pack_ui.py",
+        "scripts/build.sh"
+      ]
+    },
+    "esp32.network": {
+      "unit_test_dir": false,
+      "pio_test": false,
+      "pytest": false,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "tools/pack_ui.py"
+      ]
+    },
+    "esp32.io-control": {
+      "unit_test_dir": false,
+      "pio_test": false,
+      "pytest": false,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "tools/pack_ui.py"
+      ]
+    },
+    "esp32.communicator": {
+      "unit_test_dir": false,
+      "pio_test": false,
+      "pytest": false,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "tools/pack_ui.py"
+      ]
+    },
+    "esp32.webradio": {
+      "unit_test_dir": false,
+      "pio_test": false,
+      "pytest": false,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "tools/pack_ui.py"
+      ]
+    },
+    "esp32.rfmonitor": {
+      "unit_test_dir": true,
+      "pio_test": true,
+      "pytest": true,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "tools/test_rf_score.py",
+        "tools/pack_ui.py",
+        "tools/rf_score.py",
+        "tools/pio_pack_ui.py"
+      ]
+    },
+    "esp32.heartrate": {
+      "unit_test_dir": false,
+      "pio_test": false,
+      "pytest": false,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "tools/pack_ui.py",
+        "tools/pio_pack_ui.py"
+      ]
+    },
+    "esp32.ftmsprobe": {
+      "unit_test_dir": false,
+      "pio_test": false,
+      "pytest": false,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "tools/probe-run.py",
+        "tools/pack_ui.py",
+        "tools/ble-host-precheck.sh",
+        "tools/ftms.py",
+        "tools/deploy.sh",
+        "tools/pio_pack_ui.py"
+      ]
+    },
+    "esp32.MeterMaster": {
+      "unit_test_dir": false,
+      "pio_test": false,
+      "pytest": false,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "tools/pack_ui.py"
+      ]
+    },
+    "hu-probe": {
+      "unit_test_dir": false,
+      "pio_test": false,
+      "pytest": true,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "docs/feld/artifacts/20261030-lab-aoa-aaidrive/tools/aoa_hs_now.py",
+        "docs/feld/artifacts/20261030-lab-aoa-aaidrive/tools/aoa_aaidrive_run.py",
+        "docs/feld/artifacts/20261030-lab-aoa-aaidrive/tools/aoa_handshake_phone.py",
+        "tools/correlate_windows.py",
+        "tools/offline_s0_p0.py",
+        "tools/feld_prep_groessenleiter_027.sh",
+        "tools/validate_session.py",
+        "tools/lab_aoa_iface.py",
+        "tools/fingerprint_session.py",
+        "tools/lab_usbmon_capture.sh",
+        "tools/lab_wifi_burst_test.sh",
+        "tools/lab_msc_offline_novel_access.py"
+      ]
+    },
+    "esp32.bt-analyzer": {
+      "unit_test_dir": false,
+      "pio_test": false,
+      "pytest": true,
+      "e2e": true,
+      "workflow_ci": false,
+      "scripts": [
+        "tools/lab_bt16_throughput.py",
+        "tools/lab_bt_host_ssh.py",
+        "tools/lab_pair_agent.py",
+        "tools/lab_method_host_oracle.py",
+        "tools/lab_hci_tcp_62_37_gate.py",
+        "tools/lab_capture_fault.py",
+        "tools/lab_r3_classic_visible.py",
+        "tools/lab_p0_write11_capture.py",
+        "tools/lab_gap_classify.py",
+        "tools/lab_dual_controller.py",
+        "tools/lab_bt16_burst.py",
+        "tools/car_a6_b1_preflight.sh"
+      ]
+    },
+    "esp32.usb-analyzer": {
+      "unit_test_dir": false,
+      "pio_test": false,
+      "pytest": true,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "tools/lab_gate10_perf_campaign.py",
+        "tools/lab_stimulus_feld_diff.py",
+        "tools/lab_l0_feasibility.py",
+        "tools/lab_version_matrix.py",
+        "tools/lab_l0_correlate.py",
+        "tools/release_gate_capability.py",
+        "tools/lab_aoa_handshake_verify.py",
+        "tools/lab_hid_interrupt_verify.py",
+        "tools/lab_usb_proxy_arm.py",
+        "tools/lab_gate9_extended.py",
+        "tools/lab_e11_gpio_sample.py",
+        "tools/lab_sf_discrimination.py"
+      ]
+    },
+    "esp32.bt-gateway": {
+      "unit_test_dir": false,
+      "pio_test": false,
+      "pytest": false,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": []
+    },
+    "esp32.pidrive": {
+      "unit_test_dir": false,
+      "pio_test": false,
+      "pytest": true,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "tools/nbt_suite.py",
+        "tools/lab_zuletzt_id3_persist.py",
+        "tools/test_msc_session_lock.py",
+        "tools/nbt_trace_export.py",
+        "tools/nbt_replay.py",
+        "tools/nbt_report.py",
+        "tools/lab_b4_reread.py",
+        "tools/lab_live_preroll_smoke.py",
+        "tools/test_capture_contract.py",
+        "tools/msc_host_test.sh",
+        "tools/msc_host_test.py",
+        "tools/lab_paced_consume.py"
+      ]
+    },
+    "esp32.ergo": {
+      "unit_test_dir": true,
+      "pio_test": true,
+      "pytest": false,
+      "e2e": false,
+      "workflow_ci": false,
+      "scripts": [
+        "tools/docs_html.py",
+        "tools/pack_ui.py",
+        "tools/hw_smoke.sh",
+        "tools/make-fixtures.py",
+        "tools/deploy.sh",
+        "tools/hand-proof.sh",
+        "tools/pio_pack_ui.py",
+        "tools/nachtest_watch.sh"
+      ]
+    }
+  },
+  "esp_hub_base_refs": {
+    "ESP32.esp-hub": [
+      "README.md",
+      "README-DESIGN.md",
+      "docs/KOMMENTARSTANDARD.md",
+      "docs/update/M1_STRUCTURE.md",
+      "docs/update/MODULE_UI_FLASH_BUDGET.md",
+      "docs/update/ROADMAP_M0-M11.md",
+      "docs/update/WEBUI_GZ.md",
+      "docs/update/ROLLOUT_DERIVED.md"
+    ],
+    "iobroker.esp-hub": [
+      "README.md"
+    ],
+    "esp32.wireguard": [
+      "README.md",
+      "CHANGELOG.md",
+      "docs/TECHNOLOGY_DECISION.md",
+      "esp32.wireguard/ProjectConfig.h",
+      "esp32.wireguard/esp32.wireguard.ino",
+      "esp32.wireguard/src/core/DiagLog.cpp",
+      "esp32.wireguard/src/core/DiagSaved.cpp",
+      "esp32.wireguard/src/core/AppCore.h"
+    ],
+    "esp32.network": [
+      "esp32.network.ino"
+    ],
+    "esp32.io-control": [
+      "esp32.io-control.ino"
+    ],
+    "esp32.communicator": [
+      "esp32.communicator.ino"
+    ],
+    "esp32.rfmonitor": [
+      "README.md",
+      "docs/STATE.md",
+      "docs/PFLICHTENHEFT.md"
+    ],
+    "esp32.heartrate": [
+      "docs/PFLICHTENHEFT.md"
+    ],
+    "esp32.MeterMaster": [
+      "esp32.MeterMaster.ino"
+    ],
+    "hu-probe": [
+      "firmware/src/core/ConfigStore.cpp"
+    ],
+    "esp32.bt-analyzer": [
+      "README.md",
+      "docs/PROTOCOL.md",
+      "docs/ARCHITECTURE.md",
+      "docs/HUB-BASELINE.md",
+      "docs/evidence/LAB_INVENTORY_20261103T220827Z.md",
+      "firmware/analyzer-node/SYNC.md",
+      "firmware/analyzer-node/src/main.cpp",
+      "firmware/analyzer-node/src/core/DiagLog.cpp"
+    ],
+    "esp32.usb-analyzer": [
+      "docs/ARCHITECTURE.md",
+      "docs/HUB-BASELINE.md",
+      "firmware/analyzer-node/src/esphub/DiagLog.cpp",
+      "firmware/analyzer-node/src/esphub/DiagSaved.cpp",
+      "firmware/analyzer-node/src/esphub/ProgressWatch.h",
+      "firmware/analyzer-node/src/esphub/HubClient.h",
+      "firmware/analyzer-node/src/esphub/EspHubConfig.h",
+      "firmware/analyzer-node/src/esphub/WebUi.h"
+    ],
+    "esp32.bt-gateway": [
+      "README.md",
+      "docs/planung/OFFENE-PUNKTE.md",
+      "docs/planung/HUB-INTEGRATION.md",
+      "docs/planung/AUFTRAG-CURSOR-3.md",
+      "docs/planung/PFLICHTENHEFT.md",
+      "docs/planung/AUFTRAG-CURSOR-4.md",
+      "docs/planung/FLASH-BUDGET.md"
+    ],
+    "esp32.pidrive": [
+      "docs/planung/HUB-INTEGRATION.md"
+    ]
+  },
+  "core_copy_summary": {
+    "esp32.wireguard": "35/41 core files identical to esp-hub-base; 6 near",
+    "esp32.bt-analyzer": "19/34 overlapping identical; NetworkWifi/AppCore/WebUi diverged; baseline docs pin v1.10.5",
+    "esp32.usb-analyzer": "20/30 overlapping identical under src/esphub/; baseline v1.10.5",
+    "classic_nodes_HardwareInfo_CpuLoad": "5 classic nodes share identical HardwareInfo.cpp hash and CpuLoad.cpp==base",
+    "hu-probe": "DiagLog/HubClient/PanicTail name overlap only; Jaccard diverged",
+    "HubClient_heartrate_ftmsprobe": "token-identical aside from CRLF"
+  }
+}
