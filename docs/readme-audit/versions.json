@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T13:18:18Z",
+  "generated_at": "2026-11-28T13:35:06Z",
   "repositories": [
     {
       "repo_id": "ESP32.esp-hub",
@@ -151,7 +151,7 @@
       "path": "/home/martin/projects/esphub/nodes/esp32.rfmonitor",
       "policy": "firmware",
       "primary": "1.10.5",
-      "primary_source": "include/BuildFlags.h",
+      "primary_source": "platformio.ini#default_envs=rfmonitor-mini",
       "all_values": [
         "1.10.5"
       ],
@@ -176,7 +176,7 @@
       "path": "/home/martin/projects/esphub/nodes/esp32.heartrate",
       "policy": "firmware",
       "primary": "0.3.3",
-      "primary_source": "include/BuildFlags.h",
+      "primary_source": "platformio.ini#default_envs=heartrate",
       "all_values": [
         "0.3.3"
       ],
@@ -201,7 +201,7 @@
       "path": "/home/martin/projects/esphub/nodes/esp32.ftmsprobe",
       "policy": "firmware",
       "primary": "0.1.5",
-      "primary_source": "include/BuildFlags.h",
+      "primary_source": "platformio.ini#default_envs=probe",
       "all_values": [
         "0.1.5"
       ],
@@ -245,8 +245,8 @@
       "repo_id": "hu-probe",
       "path": "/home/martin/projects/hu-probe",
       "policy": "firmware",
-      "primary": "0.3.46",
-      "primary_source": "firmware/platformio.ini",
+      "primary": "0.3.41",
+      "primary_source": "firmware/platformio.ini#default_envs=huprobe-s3",
       "all_values": [
         "0.2.31",
         "0.3.41",
@@ -301,12 +301,12 @@
         },
         {
           "source": "firmware/analyzer-node/platformio.ini",
-          "value": "0.3.21",
+          "value": "0.3.20",
           "kind": "firmware"
         },
         {
           "source": "firmware/analyzer-node/platformio.ini",
-          "value": "0.3.20",
+          "value": "0.3.21",
           "kind": "firmware"
         },
         {

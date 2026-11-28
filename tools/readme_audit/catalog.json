@@ -154,7 +154,7 @@
       ],
       "screenshot_expectation": "recommended",
       "version": "1.10.5",
-      "version_source": "include/BuildFlags.h",
+      "version_source": "platformio.ini#default_envs=rfmonitor-mini",
       "version_candidates": [
         "1.10.5"
       ],
@@ -176,7 +176,7 @@
       ],
       "screenshot_expectation": "optional",
       "version": "0.3.3",
-      "version_source": "include/BuildFlags.h",
+      "version_source": "platformio.ini#default_envs=heartrate",
       "version_candidates": [
         "0.3.3"
       ],
@@ -197,7 +197,7 @@
       ],
       "screenshot_expectation": "optional",
       "version": "0.1.5",
-      "version_source": "include/BuildFlags.h",
+      "version_source": "platformio.ini#default_envs=probe",
       "version_candidates": [
         "0.1.5"
       ],
@@ -240,8 +240,8 @@
         "lab_validation"
       ],
       "screenshot_expectation": "optional",
-      "version": "0.3.46",
-      "version_source": "firmware/platformio.ini",
+      "version": "0.3.41",
+      "version_source": "firmware/platformio.ini#default_envs=huprobe-s3",
       "version_candidates": [
         "0.2.31",
         "0.3.41",

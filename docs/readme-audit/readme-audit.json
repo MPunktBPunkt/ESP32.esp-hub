@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T13:19:54Z",
+  "generated_at": "2026-11-28T13:36:31Z",
   "design_doc": "README-DESIGN.md",
   "family_donate_url": "https://www.paypal.com/donate/?business=martin%40bchmnn.de&currency_code=EUR",
   "workspace": {
@@ -1195,7 +1195,7 @@
         {
           "check": "version_drift:catalog_vs_code",
           "status": "PASS",
-          "message": "CONFIRMED_MATCH: catalog=1.10.5 code=1.10.5 (include/BuildFlags.h)",
+          "message": "CONFIRMED_MATCH: catalog=1.10.5 code=1.10.5 (platformio.ini#default_envs=rfmonitor-mini)",
           "evidence": ""
         },
         {
@@ -1225,7 +1225,7 @@
         {
           "check": "version_catalog",
           "status": "PASS",
-          "message": "catalog.version=1.10.5 matches code SoT (include/BuildFlags.h)",
+          "message": "catalog.version=1.10.5 matches code SoT (platformio.ini#default_envs=rfmonitor-mini)",
           "evidence": ""
         },
         {
@@ -1361,7 +1361,7 @@
         {
           "check": "version_drift:catalog_vs_code",
           "status": "PASS",
-          "message": "CONFIRMED_MATCH: catalog=0.3.3 code=0.3.3 (include/BuildFlags.h)",
+          "message": "CONFIRMED_MATCH: catalog=0.3.3 code=0.3.3 (platformio.ini#default_envs=heartrate)",
           "evidence": ""
         },
         {
@@ -1391,7 +1391,7 @@
         {
           "check": "version_catalog",
           "status": "PASS",
-          "message": "catalog.version=0.3.3 matches code SoT (include/BuildFlags.h)",
+          "message": "catalog.version=0.3.3 matches code SoT (platformio.ini#default_envs=heartrate)",
           "evidence": ""
         },
         {
@@ -1520,7 +1520,7 @@
         {
           "check": "version_drift:catalog_vs_code",
           "status": "PASS",
-          "message": "CONFIRMED_MATCH: catalog=0.1.5 code=0.1.5 (include/BuildFlags.h)",
+          "message": "CONFIRMED_MATCH: catalog=0.1.5 code=0.1.5 (platformio.ini#default_envs=probe)",
           "evidence": ""
         },
         {
@@ -1550,7 +1550,7 @@
         {
           "check": "version_catalog",
           "status": "PASS",
-          "message": "catalog.version=0.1.5 matches code SoT (include/BuildFlags.h)",
+          "message": "catalog.version=0.1.5 matches code SoT (platformio.ini#default_envs=probe)",
           "evidence": ""
         },
         {
@@ -1835,19 +1835,19 @@
         {
           "check": "version_drift:catalog_vs_code",
           "status": "PASS",
-          "message": "CONFIRMED_MATCH: catalog=0.3.46 code=0.3.46 (firmware/platformio.ini)",
+          "message": "CONFIRMED_MATCH: catalog=0.3.41 code=0.3.41 (firmware/platformio.ini#default_envs=huprobe-s3)",
           "evidence": ""
         },
         {
           "check": "version_drift:badge_vs_catalog_or_code",
-          "status": "REVIEW",
-          "message": "DRIFT: badge=0.3.41 ref=0.3.46",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: badge=0.3.41 ref=0.3.41",
           "evidence": ""
         },
         {
           "check": "version_drift:readme_current_vs_ref",
-          "status": "REVIEW",
-          "message": "DRIFT: current=0.3.41 ref=0.3.46",
+          "status": "PASS",
+          "message": "CONFIRMED_MATCH: current=0.3.41 ref=0.3.41",
           "evidence": ""
         },
         {
@@ -1871,7 +1871,7 @@
         {
           "check": "version_catalog",
           "status": "PASS",
-          "message": "catalog.version=0.3.46 matches code SoT (firmware/platformio.ini)",
+          "message": "catalog.version=0.3.41 matches code SoT (firmware/platformio.ini#default_envs=huprobe-s3)",
           "evidence": ""
         },
         {
@@ -1915,8 +1915,6 @@
         "description: No bold one-liner or blockquote near header",
         "overview: Overview/Überblick heading not found (recommended)",
         "license_file: MISSING LICENSE — known special case; do not invent GPL/MIT",
-        "version_drift:badge_vs_catalog_or_code: DRIFT: badge=0.3.41 ref=0.3.46",
-        "version_drift:readme_current_vs_ref: DRIFT: current=0.3.41 ref=0.3.46",
         "build_badge: Workflows exist but no Build badge (optional)"
       ],
       "errors": [],

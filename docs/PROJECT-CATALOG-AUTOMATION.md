@@ -32,7 +32,7 @@ konnten auseinanderlaufen, ohne dass das Audit das systematisch gegen einen Cata
 | esp32.heartrate | PIO / BuildFlags **0.3.3** | 0.3.3 | 0.3.3 | v0.3.1 (stale) | firmware |
 | esp32.ftmsprobe | PIO / BuildFlags **0.1.5** | 0.1.5 | 0.1.5 | — | firmware |
 | esp32.MeterMaster | `.ino` **0.5.0** | 0.5.0 | 0.5.0 | — | firmware |
-| hu-probe | PIO multi-env **0.3.41 + 0.3.46** → primary **0.3.46** | 0.3.41 | 0.3.41 | — | firmware (multi-env) |
+| hu-probe | PIO `default_envs=huprobe-s3` → primary **0.3.41** (WG-Env 0.3.46 = candidate) | 0.3.41 | 0.3.41 | — | firmware (multi-env) |
 | esp32.bt-analyzer | **VERSION 0.3.20** (+ PIO 0.3.21 env) | 0.3.20 | 0.3.20 | — | **version_file** |
 | esp32.usb-analyzer | **VERSION 0.0.52** | 0.0.52 | 0.0.52 | v0.0.1 (stale) | **version_file** |
 | esp32.bt-gateway | none (planning) | — | — | — | **none** |
@@ -62,7 +62,7 @@ Policies (`version_policy` in catalog):
 
 | Policy | Wann | Primary |
 |--------|------|---------|
-| `firmware` (default) | ESP-FW | höchste gefundene `FW_VERSION` |
+| `firmware` (default) | ESP-FW | PlatformIO `default_envs` effective `FW_VERSION` when present; else highest found `FW_VERSION` |
 | `package` | iobroker | `package.json` |
 | `version_file` | bt-/usb-analyzer | Root-`VERSION` (Produktstand; PIO-Env-Varianten separat) |
 | `none` | bt-gateway | kein Versionsfeld |
@@ -77,7 +77,7 @@ Policies (`version_policy` in catalog):
 
 ### UNKNOWN / bewusst getrennt
 - Firmware-Version vs. „Marketing-/Release-Tag“ kann absichtlich differieren → dann `EXPECTED_DIFFERENCE` (z. B. stale git tag).
-- hu-probe Badge/Current noch **0.3.41** bei Code-primary **0.3.46** → **DRIFT** (echte Doku-Schuld, kein Auto-Fix in Phase 5).
+- hu-probe: Phase-5-Catalog wählte fälschlich max(semver)=**0.3.46** (WG-Env). Öffentliche Default-Version ist **0.3.41** (`default_envs`) — korrigiert in Phase 6; Badge/Current waren bereits richtig.
 
 ---
 
@@ -146,7 +146,7 @@ Erkennbar:
 | esp32.bt-analyzer / usb-analyzer | `version_policy: version_file` (PIO-Env ≠ Produkt-VERSION) |
 | iobroker.esp-hub | `version_policy: package` |
 | esp32.pidrive | `expects_version_badge: false` + `dev_stream_no_shields_badge` — Version steht in „Current version“ / FW, kein shields-Badge (bewusst, kein Drift erzwingen) |
-| hu-probe | multi-env; catalog primary **0.3.46**; README badge/current noch 0.3.41 → detected DRIFT |
+| hu-probe | multi-env; primary = PIO `default_envs` (**0.3.41**); WG **0.3.46** bleibt in `version_candidates` / multi-env Annotation |
 | esp32.webradio | Screenshot weiterhin **BLOCKED**; Version normal |
 
 ---
@@ -172,17 +172,17 @@ Voraussetzungen: Python 3, lokale Checkouts laut `layout`, Git (optional für Ta
 | Overall | PASS WITH REVIEW | PASS WITH REVIEW |
 | Version handling | Badge↔code only | + catalog SoT + structured drift |
 | Family table | manual | generated from catalog |
-| Notable REVIEW | pidrive missing badge | **hu-probe** badge/current vs 0.3.46 (real drift) |
+| Notable REVIEW | pidrive missing badge | License special cases (ftmsprobe, hu-probe); Version REVIEW = 0 after default_envs SoT |
 | pidrive badge | WARN/REVIEW noise | N/A (policy) |
 
 ---
 
 ## 10. Remaining Work
 
-1. **hu-probe** README badge / Current version auf 0.3.46 nachziehen (Projekt-Repo, bewusst nicht hier auto-editiert).
-2. Optional: Analyzer `VERSION` vs neuer PIO-Env (0.3.21) bewusst releasen oder als EXPECTED dokumentieren — aktuell version_file SoT vermeidet False Positive.
-3. Git tags/Releases weiterhin **nicht** als SoT; bei Bedarf später separates Release-Hygiene-Thema.
-4. Keine 17-Repo-CI; Hub-local `./tools/docs-audit.sh` reicht.
+1. Optional: Analyzer `VERSION` vs neuer PIO-Env (0.3.21) bewusst releasen oder als EXPECTED dokumentieren — aktuell version_file SoT vermeidet False Positive.
+2. Git tags/Releases weiterhin **nicht** als SoT; bei Bedarf später separates Release-Hygiene-Thema.
+3. Keine 17-Repo-CI; Hub-local `./tools/docs-audit.sh` reicht.
+4. Acceptance: [`README-DOCUMENTATION-SYSTEM-ACCEPTANCE.md`](README-DOCUMENTATION-SYSTEM-ACCEPTANCE.md).
 
 ---
 

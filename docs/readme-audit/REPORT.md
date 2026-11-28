@@ -1,6 +1,6 @@
 # ESP32 README Quality Audit
 
-Generated: `2026-11-28T13:19:54Z`
+Generated: `2026-11-28T13:36:31Z`
 
 Repositories: **17**
 
@@ -32,8 +32,7 @@ Technology Audit
     PASS     17
 
 Version
-    PASS     101
-    REVIEW   2
+    PASS     103
     N/A      12
 
 Potential secrets
@@ -62,7 +61,7 @@ Overall family: PASS WITH REVIEW
 | esp32.heartrate | HUB-NODE | PASS | 0 | 0 |
 | esp32.ftmsprobe | HUB-NODE | PASS WITH REVIEW | 2 | 0 |
 | esp32.MeterMaster | HUB-NODE | PASS WITH REVIEW | 1 | 0 |
-| hu-probe | LAB | PASS WITH REVIEW | 6 | 0 |
+| hu-probe | LAB | PASS WITH REVIEW | 4 | 0 |
 | esp32.bt-analyzer | ANALYZER | PASS WITH REVIEW | 1 | 0 |
 | esp32.usb-analyzer | ANALYZER | PASS WITH REVIEW | 2 | 0 |
 | esp32.bt-gateway | TRANSPORT | PASS WITH REVIEW | 2 | 0 |
@@ -110,8 +109,6 @@ Special cases: `missing_license_file, hard_boundaries, lab_validation`
 - **WARN** `description` — No bold one-liner or blockquote near header
 - **WARN** `overview` — Overview/Überblick heading not found (recommended)
 - **REVIEW** `license_file` — MISSING LICENSE — known special case; do not invent GPL/MIT
-- **REVIEW** `version_drift:badge_vs_catalog_or_code` — DRIFT: badge=0.3.41 ref=0.3.46
-- **REVIEW** `version_drift:readme_current_vs_ref` — DRIFT: current=0.3.41 ref=0.3.46
 - **WARN** `build_badge` — Workflows exist but no Build badge (optional)
 
 ### esp32.bt-analyzer

@@ -91,6 +91,142 @@ def _skip(path: Path) -> bool:
     return any(p in path.parts for p in SKIP_PARTS)
 
 
+_FW_FLAG_RE = re.compile(r'-DFW_VERSION=(?:\\"([^\\]+)\\"|\"([^\"]+)\")')
+
+
+def _parse_ini_sections(text: str) -> dict[str, list[str]]:
+    sections: dict[str, list[str]] = {}
+    current: str | None = None
+    for line in text.splitlines():
+        m = re.match(r"^\[([^\]]+)\]\s*$", line)
+        if m:
+            current = m.group(1).strip()
+            sections.setdefault(current, [])
+            continue
+        if current is not None:
+            sections[current].append(line)
+    return sections
+
+
+def _fw_flags_in_lines(lines: list[str]) -> list[str]:
+    out: list[str] = []
+    for line in lines:
+        if line.lstrip().startswith(";") or line.lstrip().startswith("#"):
+            continue
+        for m in _FW_FLAG_RE.finditer(line):
+            out.append(m.group(1) or m.group(2))
+    return out
+
+
+def _section_extends(lines: list[str]) -> str | None:
+    for line in lines:
+        m = re.match(r"^extends\s*=\s*(\S+)", line.strip())
+        if m:
+            return m.group(1).strip()
+    return None
+
+
+def _apply_pio_section_fw(effective: str | None, lines: list[str]) -> str | None:
+    """Apply one PlatformIO section's build_flags / build_unflags to FW_VERSION."""
+    in_unflags = False
+    in_flags = False
+    for line in lines:
+        s = line.strip()
+        if not s or s.startswith(";") or s.startswith("#"):
+            continue
+        if s.startswith("build_unflags"):
+            in_unflags = True
+            in_flags = False
+            rest = s.split("=", 1)[1].strip() if "=" in s else ""
+            for mfw in _FW_FLAG_RE.finditer(rest):
+                val = mfw.group(1) or mfw.group(2)
+                if effective == val:
+                    effective = None
+            continue
+        if s.startswith("build_flags"):
+            in_flags = True
+            in_unflags = False
+            rest = s.split("=", 1)[1].strip() if "=" in s else ""
+            if rest and not rest.startswith("${"):
+                for mfw in _FW_FLAG_RE.finditer(rest):
+                    effective = mfw.group(1) or mfw.group(2)
+            continue
+        if re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*\s*=", s):
+            in_unflags = False
+            in_flags = False
+            continue
+        if in_unflags:
+            for mfw in _FW_FLAG_RE.finditer(s):
+                val = mfw.group(1) or mfw.group(2)
+                if effective == val:
+                    effective = None
+        elif in_flags or s.startswith("-DFW_VERSION"):
+            for mfw in _FW_FLAG_RE.finditer(s):
+                effective = mfw.group(1) or mfw.group(2)
+    return effective
+
+
+def resolve_platformio_default_fw(repo: Path) -> tuple[str, str] | None:
+    """Prefer PlatformIO default_envs effective FW_VERSION over max(semver).
+
+    Multi-env repos (e.g. hu-probe) bump a non-default env for evidence without
+    changing the public/default product version. Highest semver is then wrong.
+    """
+    for pio in list(repo.glob("**/platformio.ini"))[:20]:
+        if _skip(pio):
+            continue
+        try:
+            text = pio.read_text(errors="ignore")
+        except OSError:
+            continue
+        m = re.search(r"^default_envs\s*=\s*([^\n#;]+)", text, re.M)
+        if not m:
+            continue
+        default = m.group(1).strip().split(",")[0].strip()
+        if not default:
+            continue
+        sections = _parse_ini_sections(text)
+        leaf = f"env:{default}" if f"env:{default}" in sections else default
+        if leaf not in sections:
+            continue
+
+        walk: list[str] = []
+
+        def walk_extends(name: str) -> None:
+            if name in walk or name not in sections:
+                return
+            ext = _section_extends(sections[name])
+            if ext:
+                parent = (
+                    ext
+                    if ext in sections
+                    else (f"env:{ext}" if f"env:{ext}" in sections else ext)
+                )
+                walk_extends(parent)
+            walk.append(name)
+
+        # Shared [env] first when present, then extends chain ending at default
+        if "env" in sections:
+            walk.append("env")
+        walk_extends(leaf)
+        # Deduplicate while preserving order (env may appear twice)
+        seen_w: set[str] = set()
+        ordered: list[str] = []
+        for name in walk:
+            if name not in seen_w:
+                seen_w.add(name)
+                ordered.append(name)
+
+        effective: str | None = None
+        for name in ordered:
+            effective = _apply_pio_section_fw(effective, sections[name])
+
+        if effective:
+            rel = str(pio.relative_to(repo))
+            return effective, f"{rel}#default_envs={default}"
+    return None
+
+
 def collect_firmware_hits(repo: Path) -> list[VersionHit]:
     hits: list[VersionHit] = []
     patterns = (
@@ -230,9 +366,12 @@ def discover_versions(entry: dict[str, Any], repo: Path) -> VersionSnapshot:
                         snap.primary_source = h.source
                         break
     else:  # firmware
-        # Prefer FW hits; if none, package then VERSION
+        # Prefer PlatformIO default_envs when present (avoids multi-env max false primary)
+        pio_default = resolve_platformio_default_fw(repo)
         vals = {h.value for h in fw}
-        if vals:
+        if pio_default:
+            snap.primary, snap.primary_source = pio_default
+        elif vals:
             snap.primary = pick_primary_version(vals)
             for h in fw:
                 if h.value == snap.primary:
