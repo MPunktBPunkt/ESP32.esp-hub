@@ -1,0 +1,28 @@
+{
+  "consumer": "esp32.MeterMaster",
+  "source": {
+    "repository": "MPunktBPunkt/ESP32.esp-hub",
+    "component": "esp-hub-base",
+    "version": "1.12.0",
+    "revision": "82019757887ecc982de0af0debc51fc22c78f8c9",
+    "core_subdir": "esp-hub-base/src/core"
+  },
+  "source_locate": {
+    "env": "ESPHUB_HUB_ROOT",
+    "sibling_paths": ["../.."]
+  },
+  "vendor_root": "../../../nodes/esp32.MeterMaster/src/esphub",
+  "files": {
+    "base_sync": [
+      "CpuLoad.cpp",
+      "CpuLoad.h"
+    ],
+    "intentional_fork": [],
+    "generated": [],
+    "unknown": [
+      "HardwareInfo.cpp",
+      "HardwareInfo.h"
+    ]
+  },
+  "note": "Classic Stage-A: CpuLoad matches base 1.12.0; HardwareInfo still at historical 1.10.5 content — UNKNOWN, do not auto-upgrade."
+}

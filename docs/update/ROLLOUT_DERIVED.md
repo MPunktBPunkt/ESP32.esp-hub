@@ -1,8 +1,9 @@
 # Rollout — Abgeleitete Firmwares auf esp-hub-base
 
-**Stand:** Base **1.10.5**, Migration M0–M11 + gzip Web-UI fertig.  
+**Stand:** Base **1.12.0** (SoT `esp-hub-base/`). Historical A/B freeze lab matrix remains documented at **1.10.5**.  
 **A/B-Freeze:** [AUDIT_BASE_A-B_2026-10-27.md](AUDIT_BASE_A-B_2026-10-27.md) — Verträge, Drift, Labor-Matrix.  
-**Ziel:** Produkt-Firmwares nutzen denselben Core (Hub/OTA/Recovery/HW/CPU/Rename), Projeklogik als Module oder klare App-Schicht.
+**Controlled sync:** [`../esp-hub-base/SYNC.md`](../../esp-hub-base/SYNC.md) + `tools/hub_base_vendor_sync.py` + per-consumer manifests (BASE_SYNC / INTENTIONAL_FORK / GENERATED / UNKNOWN).  
+**Ziel:** Produkt-Firmwares nutzen denselben Core (Hub/OTA/Recovery/HW/CPU/Rename), Projeklogik als Module oder klare App-Schicht. Consumer-FW-Version ≠ Base-Pin.
 
 ## Reihenfolge
 
@@ -31,8 +32,10 @@ Nicht sofort alles auf `AppCore`+Stock-WebUi zwingen (RF/Network haben eigene UI
 ## Sync-Regel
 
 - Quelle der Wahrheit: `ESP32.esp-hub/esp-hub-base/src/core/`
-- Abgeleitete Repos: Kopie oder `lib_extra_dirs` / `-I` auf die Base (kein stilles Divergieren)
+- Abgeleitete Repos: **manifest-classified** vendor copy; `python3 tools/hub_base_vendor_sync.py check|sync --manifest …`
+- Nur **BASE_SYNC** darf restauriert werden; INTENTIONAL_FORK / GENERATED / UNKNOWN nie überschreiben
 - Header-Kommentar „Base repository…“ beibehalten
+- Classic Stage-A: `CpuLoad` = BASE_SYNC; `HardwareInfo` oft noch UNKNOWN @1.10.5 — nicht blind heben
 
 ## Acceptance pro Firmware
 

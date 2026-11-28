@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Pinned esp-hub-base vendor sync for analyzer trees (stdlib only).
+"""Pinned esp-hub-base vendor sync for controlled consumers (stdlib only).
+
+Consumers: analyzers, esp32.wireguard, classic Stage-A (HardwareInfo/CpuLoad), …
+Manifests classify each vendor file; SoT remains ESP32.esp-hub/esp-hub-base.
 
 Modes:
   check  — verify BASE_SYNC blobs match the pinned SoT revision
   sync   — restore only BASE_SYNC files from the pinned revision
 
 Never writes INTENTIONAL_FORK, GENERATED, or UNKNOWN paths.
+MISSING (BASE_SYNC absent) is reported by check; sync may recreate BASE_SYNC only.
 """
 from __future__ import annotations
 
@@ -35,8 +39,12 @@ def load_manifest(path: Path) -> dict[str, Any]:
         if key not in data:
             die(f"manifest missing '{key}'")
     files = data["files"]
-    for key in ("base_sync", "intentional_fork", "generated", "unknown"):
-        if key not in files or not isinstance(files[key], list):
+    if "base_sync" not in files or not isinstance(files["base_sync"], list):
+        die("manifest files.base_sync must be a list")
+    for key in ("intentional_fork", "generated", "unknown"):
+        if key not in files:
+            files[key] = []
+        elif not isinstance(files[key], list):
             die(f"manifest files.{key} must be a list")
     return data
 
@@ -69,6 +77,9 @@ def resolve_hub_root(manifest: dict[str, Any], manifest_path: Path) -> Path:
         candidates.append((manifest_path.parent / rel).resolve())
     # Common lab layouts
     here = manifest_path.resolve()
+    # Manifest inside ESP32.esp-hub (e.g. esp-hub-base/consumers/*.json)
+    for i in range(0, min(6, len(here.parents))):
+        candidates.append(here.parents[i])
     candidates.extend(
         [
             here.parents[3] / "esphub" / "ESP32.esp-hub" if len(here.parents) > 3 else Path("/"),
@@ -159,7 +170,8 @@ def cmd_check(manifest: dict[str, Any], manifest_path: Path) -> int:
     verify_pin(hub, src["revision"], src["version"])
     classes = classify_map(manifest)
 
-    print(f"Analyzer Base Check")
+    consumer = manifest.get("consumer") or manifest_path.parent.name
+    print(f"esp-hub-base consumer check: {consumer}")
     print(f"Source: {src['component']} {src['version']} @ {src['revision'][:12]}")
     print(f"Hub:    {hub}")
     print(f"Vendor: {(manifest_path.parent / manifest['vendor_root']).resolve()}")
